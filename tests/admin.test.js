@@ -146,3 +146,77 @@ test('Stored markup is escaped', async () => {
     assert.equal($('.cybawv-visibility-content img').length, 0);
     assert.equal($('.cybawv-rule').length, 4);
 });
+
+test('Icons and highlights follow the choices', async () => {
+    const { $ } = await openPanel(show({ type: 'page', value: '12', include_children: true }));
+    const icon = (selector) => $(selector).closest('.awv-sel').children('.awv-lead').attr('class') || '';
+    const levels = () => $('.awv-tree .on').length;
+    assert.match(icon('.cybawv-action-select'), /dashicons-visibility/);
+    $('.cybawv-action-select').val('hide').trigger('change');
+    assert.match(icon('.cybawv-action-select'), /dashicons-hidden/);
+
+    assert.equal(levels(), 3);
+    $('.cybawv-include-descendants').prop('checked', true).trigger('change');
+    assert.equal(levels(), 7);
+    $('.cybawv-include-children').prop('checked', false).trigger('change');
+    assert.equal(levels(), 1);
+
+    $('.cybawv-rule-type').val('category').trigger('change');
+    assert.match(icon('.cybawv-rule-type'), /dashicons-category/);
+    assert.equal($('.cybawv-rule').hasClass('is-missing'), true);
+    assert.equal($('.cybawv-rule-value').attr('aria-invalid'), 'true');
+    assert.match(icon('.cybawv-rule-value'), /dashicons-warning/);
+    $('.cybawv-rule-value').val('3').trigger('change');
+    assert.equal($('.cybawv-rule').hasClass('is-missing'), false);
+    assert.equal($('.cybawv-rule-value').attr('aria-invalid'), undefined);
+    assert.equal(icon('.cybawv-rule-value'), '');
+
+    $('.cybawv-rule-type').val('logged_in').trigger('change');
+    assert.equal($('.cybawv-rule').hasClass('is-bare'), true);
+    $('.cybawv-match-all-checkbox').prop('checked', true).trigger('change');
+    assert.equal($('.cybawv-rules').hasClass('is-all'), true);
+});
+
+test('Each select keeps one arrow and the remove button stays last after changes', async () => {
+    const { $ } = await openPanel(show({ type: 'logged_in' }));
+    for (const type of ['taxonomy', 'page', 'user_role', 'taxonomy']) {
+        $('.cybawv-rule-type').val(type).trigger('change');
+    }
+    $('.cybawv-rule-taxonomy').val('genre').trigger('change');
+    assert.equal($('.cybawv-taxonomy-control > .awv-sel').length, 2);
+    $('.awv-sel').each((index, element) => {
+        assert.equal($(element).children('select').length, 1);
+        assert.equal($(element).children('.awv-chev').length, 1);
+    });
+    assert.equal($('.cybawv-rule').children().last().hasClass('cybawv-rule-remove'), true);
+});
+
+test('A stored value that is unavailable is marked until it is replaced', async () => {
+    const { $, saved } = await openPanel(show({ type: 'page', value: '77' }));
+    assert.equal($('.cybawv-rule').hasClass('is-gone'), true);
+    assert.equal($('.cybawv-rule').hasClass('is-missing'), false);
+    $('.cybawv-rule-value').val('12').trigger('change');
+    assert.equal($('.cybawv-rule').hasClass('is-gone'), false);
+    assert.equal(saved().rules[0].value, '12');
+});
+
+test('The empty state is shown only without conditions and is not stored', async () => {
+    const { $, saved } = await openPanel(show());
+    assert.equal($('.awv-empty').text(), 'noConditions');
+    $('.cybawv-add-rule').trigger('click');
+    assert.equal($('.awv-empty').length, 0);
+    assert.equal($('.cybawv-rule').hasClass('is-new'), true);
+    $('.cybawv-rule-type').trigger('focusout');
+    assert.equal($('.cybawv-rule').hasClass('is-new'), false);
+    $('.cybawv-delete-rules').trigger('click');
+    assert.equal($('.awv-empty').length, 1);
+    assert.deepEqual(saved().rules, []);
+});
+
+test('Without any roles there is nothing to mark, but "Done" still needs a value', async () => {
+    const { $ } = await openPanel(show({ type: 'user_role', values: [] }), { roles: [] });
+    assert.equal($('.cybawv-rule').hasClass('is-missing'), false);
+    $('.cybawv-done-button').trigger('click');
+    assert.equal($('.cybawv-visibility-message').text(), 'incomplete');
+    assert.notEqual($('.cybawv-visibility-panel').css('display'), 'none');
+});

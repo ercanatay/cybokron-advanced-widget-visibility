@@ -78,6 +78,49 @@ test('SEC-15 settings page requires manage_options', function () {
     same('', $output);
 });
 
+test('Settings form posts the same fields to options.php and shows the saved notice', function () {
+    $GLOBALS['wp']['options']['cybawv_settings'] = ['global_bypass' => true, 'max_rules' => 999];
+    ob_start();
+    try {
+        (new Cybawv_Admin_Page())->render_page();
+    } finally {
+        $html = ob_get_clean();
+    }
+    $document = new DOMDocument();
+    $document->loadHTML('<?xml encoding="utf-8"?>' . $html, LIBXML_NOERROR | LIBXML_NOWARNING);
+    $xpath = new DOMXPath($document);
+    $form = $xpath->query('//form[@method="post"][@action="options.php"]');
+    same(1, $form->length, 'form');
+
+    $fields = [];
+    foreach ($xpath->query('.//input', $form->item(0)) as $input) {
+        $fields[$input->getAttribute('name')] = [$input->getAttribute('type'), $input->getAttribute('value'), $input->hasAttribute('checked')];
+    }
+    same([
+        'option_page' => ['hidden', 'cybawv_settings_group', false],
+        'cybawv_settings[global_bypass]' => ['checkbox', '1', true],
+        'cybawv_settings[max_rules]' => ['number', '200', false],
+        'cybawv_settings[delete_data_on_uninstall]' => ['checkbox', '1', false],
+        'submit' => ['submit', 'Save Changes', false],
+    ], $fields);
+
+    same(1, $xpath->query('//*[contains(@class, "notice-success")]')->length, 'saved notice');
+    foreach (['aria-describedby', 'aria-labelledby', 'for'] as $attribute) {
+        foreach ($xpath->query("//*[@$attribute]") as $element) {
+            $id = $element->getAttribute($attribute);
+            same(1, $xpath->query("//*[@id='$id']")->length, "$attribute $id");
+        }
+    }
+});
+
+test('Stylesheet of the settings page is loaded only there', function () {
+    $page = new Cybawv_Admin_Page();
+    foreach (['index.php', 'widgets.php', 'toplevel_page_cybawv-settings'] as $hook) {
+        $page->enqueue_assets($hook);
+    }
+    same(['cybawv-admin-css'], $GLOBALS['wp']['styles']);
+});
+
 test('SEC-16 number of term queries does not grow with the number of terms', function () {
     register_test_taxonomy('genre');
     for ($i = 1; $i <= 100; $i++) {
