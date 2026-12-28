@@ -1,9 +1,9 @@
 # Dutch translation for Cybokron Advanced Widget Visibility
 msgid ""
 msgstr ""
-"Project-Id-Version: Cybokron Advanced Widget Visibility 1.9.2\n"
+"Project-Id-Version: Cybokron Advanced Widget Visibility 1.10.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ercanatay/cybokron-advanced-widget-visibility/issues\n"
-"POT-Creation-Date: 2026-12-28T11:45:42+00:00\n"
+"POT-Creation-Date: 2026-12-28T14:23:38+00:00\n"
 "PO-Revision-Date: 2026-12-28 12:00+0000\n"
 "Language: nl_NL\n"
 "MIME-Version: 1.0\n"
@@ -31,65 +31,66 @@ msgstr "Bepaal de zichtbaarheid van widgets op basis van pagina's, berichten en 
 msgid "Ercan ATAY"
 msgstr ""
 
-#: includes/class-admin-page.php:40 includes/class-admin-page.php:41
+#: includes/class-admin-page.php:41 includes/class-admin-page.php:42
 msgid "Widget Visibility"
 msgstr "Widgetzichtbaarheid"
 
-#: includes/class-admin-page.php:62
-msgid "Settings"
-msgstr "Instellingen"
-
-#: includes/class-admin-page.php:69
+#: includes/class-admin-page.php:109
 msgid "Global Bypass"
 msgstr "Globale omzeiling"
 
-#: includes/class-admin-page.php:77
-msgid "Maximum Rules Per Widget"
-msgstr "Maximum aantal regels per widget"
-
-#: includes/class-admin-page.php:85
-msgid "Uninstall"
-msgstr "Verwijderen"
-
-#: includes/class-admin-page.php:127
+#: includes/class-admin-page.php:117
 msgid "Temporarily disable all visibility rules for administrators"
 msgstr "Alle zichtbaarheidsregels tijdelijk uitschakelen voor beheerders"
 
-#: includes/class-admin-page.php:130
+#: includes/class-admin-page.php:121
 msgid "Users who can manage widgets see every widget. Visitors are not affected. Useful for debugging."
 msgstr "Gebruikers die widgets kunnen beheren, zien elke widget. Bezoekers worden niet beïnvloed. Handig voor foutopsporing."
+
+#: includes/class-admin-page.php:136
+msgid "Maximum Rules Per Widget"
+msgstr "Maximum aantal regels per widget"
 
 #: includes/class-admin-page.php:151
 msgid "Maximum number of visibility rules allowed per widget."
 msgstr "Maximaal aantal zichtbaarheidsregels dat per widget is toegestaan."
 
-#: includes/class-admin-page.php:168
+#: includes/class-admin-page.php:164
+msgid "Uninstall"
+msgstr "Verwijderen"
+
+#: includes/class-admin-page.php:172
 msgid "Delete visibility data when plugin is uninstalled"
 msgstr "Zichtbaarheidsgegevens verwijderen wanneer de plugin wordt verwijderd"
 
-#: includes/class-admin-page.php:171
+#: includes/class-admin-page.php:176
 msgid "Warning: This action cannot be undone."
 msgstr "Waarschuwing: deze actie kan niet ongedaan worden gemaakt."
 
 #. translators: %s: version number
-#: includes/class-admin-page.php:195
+#: includes/class-admin-page.php:203
 #, php-format
 msgid "Version %s"
 msgstr "Versie %s"
 
-#: includes/class-admin-page.php:207
+#: includes/class-admin-page.php:217
+msgid "Settings"
+msgstr "Instellingen"
+
+#: includes/class-admin-page.php:230
 msgid "Quick Links"
 msgstr "Snelle links"
 
-#: includes/class-admin-page.php:211
+#: includes/class-admin-page.php:234
 msgid "Manage Widgets"
 msgstr "Widgets beheren"
 
-#: includes/class-admin-page.php:216
+#: includes/class-admin-page.php:240
 msgid "Support"
 msgstr "Ondersteuning"
 
-#: includes/class-visibility-admin.php:74 includes/class-visibility-admin.php:350
+#: includes/class-visibility-admin.php:74
+#: includes/class-visibility-admin.php:352
 msgid "Visibility"
 msgstr "Zichtbaarheid"
 
@@ -177,7 +178,8 @@ msgstr "Selecteer een term..."
 msgid "Select one or more roles..."
 msgstr "Selecteer een of meer rollen..."
 
-#: includes/class-visibility-admin.php:96 includes/class-visibility-admin.php:353
+#: includes/class-visibility-admin.php:96
+#: includes/class-visibility-admin.php:356
 msgid "Configured"
 msgstr "Geconfigureerd"
 
@@ -234,13 +236,17 @@ msgid "The maximum number of conditions has been reached."
 msgstr "Het maximum aantal voorwaarden is bereikt."
 
 #: includes/class-visibility-admin.php:110
+msgid "No conditions. This widget is always shown."
+msgstr "Geen voorwaarden. Deze widget wordt altijd getoond."
+
+#: includes/class-visibility-admin.php:111
 msgid "Logged-out visitors have no role, so they never match this condition."
 msgstr "Niet-ingelogde bezoekers hebben geen rol, dus zij voldoen nooit aan deze voorwaarde."
 
-#: includes/class-visibility-admin.php:447
+#: includes/class-visibility-admin.php:450
 msgid "The visibility conditions were incomplete or over the limit. The previous conditions were kept."
 msgstr "De zichtbaarheidsvoorwaarden waren onvolledig of overschreden het maximum. De vorige voorwaarden zijn behouden."
 
-#: includes/class-visibility-admin.php:450
+#: includes/class-visibility-admin.php:453
 msgid "Visibility conditions that were incomplete or over the limit were not saved."
 msgstr "Zichtbaarheidsvoorwaarden die onvolledig waren of het maximum overschreden, zijn niet opgeslagen."

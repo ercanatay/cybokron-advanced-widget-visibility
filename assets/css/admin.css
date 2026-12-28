@@ -1,314 +1,957 @@
 /**
  * Cybokron Advanced Widget Visibility - Admin Styles
+ *
+ * Everything is scoped to .awv-app: the settings page and the panel in each widget form.
+ * ".wp-core-ui .awv-app" is used where WordPress core styles have to be overridden.
  */
 
-/* Visibility Toggle Button */
+/* ==== Tokens ==== */
+.awv-app {
+    --awv-surface: #fff;
+    --awv-sunken: #f6f7f7;
+    --awv-line: #dcdcde;
+    --awv-edge: #8c8f94;
+    --awv-ink: #1d2327;
+    --awv-text: #3c434a;
+    --awv-muted: #50575e;
+    --awv-accent: #2271b1;
+    --awv-accent-hover: #135e96;
+    --awv-accent-line: #2271b1;
+    --awv-link: #2271b1;
+    --awv-link-hover: #135e96;
+    --awv-wash: #f0f6fc;
+    --awv-focus: #2271b1;
+    --awv-danger: #b32d2e;
+    --awv-danger-wash: #fcf0f1;
+    --awv-danger-line: #e6b3b4;
+    --awv-warn: #6e4e00;
+    --awv-warn-wash: #fcf9e8;
+    --awv-warn-line: #dba617;
+    --awv-ok: #007017;
+    --awv-field: #fff;
+    --awv-btn: #f6f7f7;
+    --awv-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+    --awv-ctl: 32px;
+    --awv-check: 18px;
+    --awv-r: 4px;
+    color-scheme: light;
+    color: var(--awv-text);
+    font: 400 13px/1.54 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+    .awv-app {
+        --awv-surface: #1d2327;
+        --awv-sunken: #171c1f;
+        --awv-line: #3c434a;
+        --awv-ink: #f0f0f1;
+        --awv-text: #dcdcde;
+        --awv-muted: #a7aaad;
+        --awv-accent-line: #72aee6;
+        --awv-link: #72aee6;
+        --awv-link-hover: #9ec2e6;
+        --awv-wash: #1a2a38;
+        --awv-focus: #72aee6;
+        --awv-danger: #ff8085;
+        --awv-danger-wash: #2c1e21;
+        --awv-danger-line: #6b3236;
+        --awv-warn: #f0c33c;
+        --awv-warn-wash: #2a2514;
+        --awv-warn-line: #996800;
+        --awv-ok: #68de7c;
+        --awv-field: #14181b;
+        --awv-btn: #2c3338;
+        --awv-shadow: none;
+        color-scheme: dark;
+    }
+
+    /* The settings page owns its whole content area, so the ground is dark as well. */
+    body.toplevel_page_cybawv-settings {
+        background: #14181b;
+    }
+
+    .toplevel_page_cybawv-settings #wpfooter {
+        color: #a7aaad;
+    }
+
+    .toplevel_page_cybawv-settings #wpfooter a {
+        color: #72aee6;
+    }
+
+    /* The widget form around the panel stays light, so the panel brings its own surface. */
+    .cybawv-visibility-wrapper.awv-app {
+        padding: 12px;
+        background: var(--awv-surface);
+        border: 1px solid var(--awv-line);
+        border-radius: 6px;
+    }
+}
+
+@media (max-width: 960px) {
+    .awv-app {
+        --awv-ctl: 44px;
+        --awv-check: 22px;
+    }
+}
+
+/* ==== Base ==== */
+.awv-app *,
+.awv-app *::before,
+.awv-app *::after {
+    box-sizing: border-box;
+}
+
+.wp-core-ui .awv-app :where(h1, h2, h3, p, ul, li) {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.wp-core-ui .awv-app :where(h1, h2, h3) {
+    color: var(--awv-ink);
+    text-wrap: balance;
+}
+
+.wp-core-ui .awv-app .description {
+    color: var(--awv-muted);
+}
+
+.wp-core-ui .awv-app a {
+    color: var(--awv-link);
+}
+
+.wp-core-ui .awv-app a:hover {
+    color: var(--awv-link-hover);
+}
+
+.wp-core-ui .awv-app :is(button, a, input, select):focus {
+    box-shadow: none;
+    outline: 0 solid transparent;
+}
+
+.wp-core-ui .awv-app :is(button, a, input, select):focus-visible {
+    outline: 2px solid var(--awv-focus);
+    outline-offset: 2px;
+}
+
+.awv-app .awv-i {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+}
+
+.awv-app .awv-i-20 {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+}
+
+/* ==== Buttons and fields ==== */
+.wp-core-ui .awv-app .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: var(--awv-ctl);
+    margin: 0;
+    padding: 4px 12px;
+    background: var(--awv-btn);
+    border: 1px solid var(--awv-link);
+    border-radius: 3px;
+    color: var(--awv-link);
+    font: inherit;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.wp-core-ui .awv-app .button:hover {
+    background: var(--awv-wash);
+    border-color: var(--awv-link-hover);
+    color: var(--awv-link-hover);
+}
+
+.wp-core-ui .awv-app .button-primary {
+    background: var(--awv-accent);
+    border-color: var(--awv-accent);
+    color: #fff;
+}
+
+.wp-core-ui .awv-app .button-primary:hover {
+    background: var(--awv-accent-hover);
+    border-color: var(--awv-accent-hover);
+    color: #fff;
+}
+
+.wp-core-ui .awv-app :is(input[type="number"], select) {
+    min-height: var(--awv-ctl);
+    margin: 0;
+    padding: 4px 8px;
+    background: var(--awv-field);
+    border: 1px solid var(--awv-edge);
+    border-radius: var(--awv-r);
+    color: var(--awv-ink);
+    font: inherit;
+}
+
+.wp-core-ui .awv-app input[type="checkbox"] {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--awv-check);
+    min-width: 0;
+    height: var(--awv-check);
+    margin: 0;
+    background: var(--awv-field);
+    border: 1px solid var(--awv-edge);
+    border-radius: var(--awv-r);
+    box-shadow: none;
+    font: inherit;
+    appearance: none;
+}
+
+.wp-core-ui .awv-app input[type="checkbox"]:checked {
+    background: var(--awv-accent);
+    border-color: var(--awv-accent-line);
+}
+
+.wp-core-ui .awv-app input[type="checkbox"]:checked::before {
+    content: "";
+    float: none;
+    width: 10px;
+    height: 5px;
+    margin: -3px 0 0;
+    border: solid #fff;
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg);
+}
+
+.awv-app .awv-check {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 4px 0;
+    color: var(--awv-ink);
+    line-height: 1.4;
+    vertical-align: baseline;
+    cursor: pointer;
+}
+
+/* ==== Settings page ==== */
+.awv-app.awv-wrap {
+    max-width: 1080px;
+    margin: 0;
+    margin-inline-end: 20px;
+    padding-top: 24px;
+}
+
+.awv-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.awv-head img {
+    display: block;
+    flex: none;
+    border-radius: 10px;
+}
+
+.wp-core-ui .awv-head h1 {
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.wp-core-ui .awv-app .awv-head p {
+    margin-top: 2px;
+    color: var(--awv-muted);
+}
+
+.wp-core-ui .awv-app .notice {
+    margin: 0 0 20px;
+    padding-block: 4px;
+    background: var(--awv-surface);
+    border-color: var(--awv-line);
+    color: var(--awv-ink);
+}
+
+.wp-core-ui .awv-app .notice p {
+    padding: 6px 0;
+}
+
+.wp-core-ui .awv-app .notice-success {
+    border-inline-start-color: #00a32a;
+}
+
+.awv-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    align-items: start;
+    gap: 24px;
+}
+
+.awv-sheet {
+    background: var(--awv-surface);
+    border: 1px solid var(--awv-line);
+    border-radius: 6px;
+    box-shadow: var(--awv-shadow);
+}
+
+.wp-core-ui .awv-sheet > h2 {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--awv-line);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.awv-row {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 8px 24px;
+    padding: 22px 24px;
+}
+
+.awv-row + .awv-row {
+    border-top: 1px solid var(--awv-line);
+}
+
+.awv-row:last-child {
+    border-radius: 0 0 6px 6px;
+}
+
+.wp-core-ui .awv-row h3 {
+    padding-top: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.wp-core-ui .awv-app .awv-row .description {
+    display: flex;
+    gap: 6px;
+    max-width: 60ch;
+    margin-top: 6px;
+}
+
+.wp-core-ui .awv-app .awv-row [role="group"] .description {
+    padding-inline-start: 28px;
+}
+
+.awv-bypass .description .awv-i {
+    display: none;
+}
+
+.awv-bypass:has(:checked) {
+    background: var(--awv-warn-wash);
+}
+
+.wp-core-ui .awv-app .awv-bypass:has(:checked) .description {
+    padding-inline-start: 2px;
+    color: var(--awv-warn);
+}
+
+.awv-bypass:has(:checked) .description .awv-i {
+    display: block;
+}
+
+.awv-num {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--awv-muted);
+}
+
+.wp-core-ui .awv-app .small-text {
+    width: 88px;
+    max-width: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.awv-danger {
+    margin-top: 16px;
+    border-color: var(--awv-danger-line);
+}
+
+.awv-danger:has(:checked) {
+    background: var(--awv-danger-wash);
+}
+
+.wp-core-ui .awv-app .awv-danger [role="group"] .description.is-warn {
+    gap: 10px;
+    padding-inline-start: 0;
+    color: var(--awv-danger);
+}
+
+.awv-danger .description strong {
+    font-weight: 700;
+}
+
+.wp-core-ui .awv-app .submit {
+    padding: 20px 0 0;
+}
+
+.wp-core-ui .awv-app .submit .button {
+    min-height: 36px;
+    padding: 6px 18px;
+    font-weight: 500;
+}
+
+.wp-core-ui .awv-links h2 {
+    padding: 16px 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.awv-links ul {
+    list-style: none;
+}
+
+.awv-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    border-top: 1px solid var(--awv-line);
+    text-decoration: none;
+}
+
+.awv-links a:hover > span:first-child {
+    text-decoration: underline;
+}
+
+.awv-arr {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+}
+
+.awv-arr::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+}
+
+[dir="rtl"] .awv-arr::before {
+    transform: rotate(-135deg);
+}
+
+@media (max-width: 1100px) {
+    .awv-cols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .awv-row {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 960px) {
+    .awv-app .awv-check {
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+    }
+
+    .wp-core-ui .awv-app .submit .button {
+        min-height: 44px;
+    }
+
+    .wp-core-ui .awv-app .awv-row [role="group"] .description {
+        margin-top: 0;
+        padding-inline-start: 34px;
+    }
+
+    .wp-core-ui .awv-row h3 {
+        padding-top: 12px;
+    }
+}
+
+@media (max-width: 782px) {
+    .awv-app.awv-wrap {
+        margin-inline: 2px 12px;
+    }
+
+    .wp-core-ui .awv-app :is(input[type="number"], select) {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .awv-app.awv-wrap {
+        padding-top: 18px;
+    }
+
+    .wp-core-ui .awv-head h1 {
+        font-size: 20px;
+    }
+
+    .wp-core-ui .awv-sheet > h2 {
+        padding: 14px 16px;
+    }
+
+    .awv-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+        padding: 14px 16px;
+    }
+
+    .wp-core-ui .awv-row h3 {
+        padding-top: 0;
+    }
+
+    .wp-core-ui .awv-app .submit .button {
+        width: 100%;
+    }
+}
+
+/* ==== Visibility panel. It adapts to its own width, not to the window: Widgets column, Customizer or phone ==== */
 .cybawv-visibility-wrapper {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid #ddd;
+    margin-block: 16px 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--awv-line);
 }
 
 .cybawv-visibility-toggle {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    margin: 0;
+    gap: 8px 12px;
 }
 
-.cybawv-visibility-button {
-    background: #0073aa;
-    border-color: #0073aa;
-    color: #fff;
-}
-
-.cybawv-visibility-button:hover,
-.cybawv-visibility-button:focus {
-    background: #005a87;
-    border-color: #005a87;
-    color: #fff;
+.wp-core-ui .awv-app .cybawv-visibility-button {
+    padding-inline: 10px 6px;
 }
 
 .cybawv-visibility-status {
-    font-size: 12px;
-    color: #666;
-}
-
-.cybawv-visibility-status.cybawv-has-rules {
-    color: #0073aa;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--awv-ok);
     font-weight: 600;
 }
 
-/* Visibility Panel */
-.cybawv-visibility-panel {
-    background: #f9f9f9;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    margin-top: 10px;
-    padding: 15px;
+.awv-app .cybawv-visibility-status .awv-i {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
 }
 
-/* Action Row (Show/Hide) */
+.cybawv-visibility-panel {
+    container: awv / inline-size;
+    margin-top: 12px;
+    background: var(--awv-sunken);
+    border: 1px solid var(--awv-line);
+    border-radius: 6px;
+}
+
+.cybawv-visibility-content {
+    padding: 12px;
+}
+
 .cybawv-action-row {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 15px;
-    font-size: 13px;
+    margin-bottom: 10px;
 }
 
-.cybawv-action-row select {
-    min-width: 80px;
+.cybawv-action-row .awv-sel {
+    flex: 0 1 auto;
+    min-width: 116px;
 }
 
-/* Rules Container */
+.wp-core-ui .awv-app select:is(.cybawv-action-select, .cybawv-rule-type) {
+    font-weight: 600;
+}
+
+.wp-core-ui .awv-app .cybawv-done-button {
+    min-width: 64px;
+}
+
+.cybawv-rule-label {
+    color: var(--awv-muted);
+    white-space: nowrap;
+}
+
+.cybawv-action-row .cybawv-rule-label {
+    color: var(--awv-ink);
+}
+
+/* Selects */
+.awv-sel {
+    position: relative;
+    display: block;
+    min-width: 0;
+    color: var(--awv-muted);
+}
+
+.wp-core-ui .awv-app .awv-sel select {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding-inline: 10px 28px;
+    background-image: none;
+    text-overflow: ellipsis;
+    appearance: none;
+    cursor: pointer;
+}
+
+.wp-core-ui .awv-app .awv-sel.has-i select {
+    padding-inline-start: 34px;
+}
+
+.wp-core-ui .awv-app .awv-sel select:hover {
+    border-color: var(--awv-ink);
+    color: var(--awv-ink);
+}
+
+.awv-sel .awv-i {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 9px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.awv-sel .awv-chev {
+    inset-inline: auto 6px;
+}
+
+/* Rules */
 .cybawv-rules {
-    margin-bottom: 15px;
+    display: grid;
+    gap: 8px;
 }
 
-/* Single Rule */
 .cybawv-rule {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
+    --awv-remove: 32px;
+    display: grid;
+    grid-template-areas: "type type remove" "is value value" "options options options";
+    grid-template-columns: auto minmax(0, 1fr) var(--awv-remove);
+    align-items: center;
     gap: 8px;
     padding: 10px;
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 3px;
-    margin-bottom: 8px;
+    background: var(--awv-surface);
+    border: 1px solid var(--awv-line);
+    border-radius: var(--awv-r);
 }
 
-.cybawv-rule:last-child {
-    margin-bottom: 0;
+.cybawv-rule.is-bare {
+    grid-template-areas: "type is value remove";
+    grid-template-columns: minmax(0, 1fr) auto auto var(--awv-remove);
 }
 
-/* Button-like Actions */
-.cybawv-rule-remove,
-.cybawv-add-rule,
-.cybawv-delete-rules {
-    background: transparent;
-    border: 0;
-    border-radius: 2px;
-    font: inherit;
-    margin: 0;
-    padding: 0;
+.cybawv-rule > .awv-type {
+    grid-area: type;
 }
 
-/* Remove Button */
-.cybawv-rule-remove {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #a00;
-    cursor: pointer;
-    font-size: 18px;
-    line-height: 1;
-    min-height: 24px;
-    min-width: 24px;
-    padding: 5px;
-}
-
-.cybawv-rule-remove:hover {
-    color: #dc3232;
-}
-
-/* Rule Selects */
-.cybawv-rule select {
-    min-width: 120px;
-}
-
-.cybawv-rule-type {
-    min-width: 140px !important;
-}
-
-.cybawv-rule-value {
-    min-width: 180px !important;
-    max-width: 250px;
+.cybawv-rule > .cybawv-rule-label {
+    grid-area: is;
+    padding-inline-start: 2px;
 }
 
 .cybawv-rule-value-container {
-    display: inline-flex;
-    align-items: flex-start;
-    gap: 8px;
+    grid-area: value;
+    min-width: 0;
+}
+
+.cybawv-rule-value-na {
+    color: var(--awv-muted);
 }
 
 .cybawv-taxonomy-control {
-    display: inline-flex;
-    align-items: flex-start;
+    display: grid;
     gap: 8px;
-    flex-wrap: wrap;
 }
 
-.cybawv-rule-taxonomy {
-    min-width: 180px !important;
-    max-width: 250px;
-}
-
-.cybawv-rule-values {
-    min-width: 220px !important;
-    max-width: 280px;
-    min-height: 90px;
-}
-
-.cybawv-role-control {
-    display: inline-flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.cybawv-rule-hint {
-    color: #555;
-    font-size: 12px;
-    max-width: 280px;
-}
-
-/* Messages */
-.cybawv-visibility-message {
-    background: #fff;
-    border-inline-start: 4px solid #dba617;
-    font-size: 12px;
-    margin: 10px 0;
-    padding: 8px 10px;
-}
-
-.cybawv-visibility-message[hidden] {
-    display: none;
-}
-
-/* Rule Label */
-.cybawv-rule-label {
-    color: #666;
-    font-size: 13px;
-    padding: 5px 0;
-}
-
-/* Checkboxes Container */
-.cybawv-rule-options {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+.wp-core-ui .awv-app .cybawv-rule-values {
+    display: block;
     width: 100%;
-    margin-top: 5px;
-    padding-inline-start: 25px;
+    max-width: none;
+    height: 128px;
+    min-height: 0;
+    padding: 4px;
+    overflow: auto;
 }
 
-.cybawv-rule-options label {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    color: #555;
-    cursor: pointer;
+.cybawv-rule-values option {
+    padding: 3px 6px;
+    border-radius: 2px;
+    color: var(--awv-ink);
 }
 
-.cybawv-rule-options input[type="checkbox"] {
-    margin: 0;
-}
-
-/* Descendants checkbox highlight */
-.cybawv-rule-options .cybawv-descendants-option {
-    color: #0073aa;
-    font-weight: 500;
-}
-
-/* Add Condition Button */
-.cybawv-add-rule {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    color: #0073aa;
-    cursor: pointer;
-    text-decoration: none;
-    font-size: 13px;
-}
-
-.cybawv-add-rule:hover {
-    color: #005a87;
-    text-decoration: underline;
-}
-
-.cybawv-add-rule:disabled {
-    color: #757575;
-    cursor: not-allowed;
-    text-decoration: none;
-}
-
-.cybawv-add-rule::before {
-    content: "+";
-    font-size: 16px;
-    font-weight: bold;
-}
-
-/* Match All Checkbox */
-.cybawv-match-all {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid #eee;
-}
-
-.cybawv-match-all label {
-    font-size: 12px;
-    color: #555;
-    cursor: pointer;
-}
-
-/* Footer Actions */
-.cybawv-panel-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 15px;
-    padding-top: 10px;
-    border-top: 1px solid #ddd;
-}
-
-.cybawv-delete-rules {
-    color: #a00;
-    cursor: pointer;
-    text-decoration: none;
-    font-size: 12px;
-}
-
-.cybawv-delete-rules:hover {
-    color: #dc3232;
-    text-decoration: underline;
-}
-
-.cybawv-rule-remove:focus-visible,
-.cybawv-add-rule:focus-visible,
-.cybawv-delete-rules:focus-visible {
-    box-shadow: 0 0 0 2px #2271b1;
-    outline: 2px solid transparent;
-}
-
-.cybawv-done-button {
-    background: #0073aa;
-    border-color: #0073aa;
+.cybawv-rule-values option:checked {
+    background: var(--awv-accent) linear-gradient(var(--awv-accent), var(--awv-accent));
     color: #fff;
 }
 
-/* Responsive */
-@media screen and (max-width: 782px) {
+.cybawv-rule-values option:disabled {
+    color: var(--awv-muted);
+}
+
+.cybawv-rule:has(.cybawv-rule-values) > .cybawv-rule-label {
+    align-self: start;
+    padding-top: 6px;
+}
+
+.cybawv-rule-hint {
+    display: block;
+    margin-top: 6px;
+    color: var(--awv-muted);
+    font-size: 12px;
+}
+
+.cybawv-rule-options {
+    display: flex;
+    grid-area: options;
+    align-items: center;
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--awv-line);
+}
+
+.awv-levels {
+    display: grid;
+    min-width: 0;
+}
+
+.awv-app .cybawv-descendants-option {
+    margin-inline-start: 28px;
+}
+
+.awv-tree {
+    flex: none;
+}
+
+.awv-tree path {
+    fill: none;
+    stroke: var(--awv-edge);
+}
+
+.awv-tree rect {
+    fill: var(--awv-surface);
+    stroke: var(--awv-edge);
+}
+
+.awv-tree .on {
+    fill: var(--awv-accent-line);
+    stroke: var(--awv-accent-line);
+}
+
+/* A condition without a value cannot be saved, so it has to be seen before "Done". */
+.wp-core-ui .awv-app .is-missing [aria-invalid] {
+    background: var(--awv-warn-wash);
+    border: 1px dashed var(--awv-warn);
+    color: var(--awv-warn);
+}
+
+.is-missing .awv-sel:has([aria-invalid]) {
+    color: var(--awv-warn);
+}
+
+.wp-core-ui .awv-app .is-gone .cybawv-rule-value {
+    border-color: var(--awv-warn-line);
+    color: var(--awv-warn);
+}
+
+.is-gone .cybawv-rule-value-container .awv-sel {
+    color: var(--awv-warn);
+}
+
+.wp-core-ui .awv-app .is-new .cybawv-rule-type {
+    outline: 2px solid var(--awv-focus);
+    outline-offset: 2px;
+}
+
+/* All conditions must match: the cards become one block. */
+.cybawv-rules.is-all {
+    gap: 0;
+}
+
+.is-all .cybawv-rule {
+    border-radius: 0;
+}
+
+.is-all .cybawv-rule + .cybawv-rule {
+    margin-top: -1px;
+    border-top-style: dashed;
+}
+
+.is-all .cybawv-rule:first-child {
+    border-start-start-radius: var(--awv-r);
+    border-start-end-radius: var(--awv-r);
+}
+
+.is-all .cybawv-rule:last-child {
+    border-end-start-radius: var(--awv-r);
+    border-end-end-radius: var(--awv-r);
+}
+
+.wp-core-ui .awv-app .awv-empty {
+    padding: 14px 12px;
+    border: 1px dashed var(--awv-edge);
+    border-radius: var(--awv-r);
+}
+
+.wp-core-ui .awv-app .cybawv-visibility-message {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: var(--awv-warn-wash);
+    border: 1px solid var(--awv-warn-line);
+    border-radius: var(--awv-r);
+    color: var(--awv-warn);
+}
+
+.wp-core-ui .awv-app .cybawv-visibility-message[hidden] {
+    display: none;
+}
+
+/* Actions */
+.awv-app :is(.cybawv-rule-remove, .cybawv-add-rule, .cybawv-delete-rules) {
+    margin: 0;
+    background: none;
+    border: 0;
+    border-radius: var(--awv-r);
+    font: inherit;
+    cursor: pointer;
+}
+
+.awv-app .cybawv-rule-remove {
+    display: grid;
+    grid-area: remove;
+    place-items: center;
+    width: var(--awv-remove);
+    height: var(--awv-remove);
+    padding: 0;
+    border: 1px solid transparent;
+    color: var(--awv-muted);
+}
+
+.awv-app .cybawv-rule-remove:hover {
+    background: var(--awv-danger-wash);
+    border-color: var(--awv-danger-line);
+    color: var(--awv-danger);
+}
+
+.awv-app .cybawv-add-rule {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--awv-ctl);
+    margin-top: 10px;
+    padding-block: 4px;
+    padding-inline: 6px 10px;
+    color: var(--awv-link);
+    font-weight: 600;
+}
+
+.awv-app .cybawv-add-rule:hover {
+    background: var(--awv-wash);
+    color: var(--awv-link-hover);
+    text-decoration: underline;
+}
+
+.awv-app .cybawv-add-rule:disabled {
+    background: none;
+    color: var(--awv-muted);
+    text-decoration: none;
+    cursor: default;
+    opacity: 1;
+}
+
+.cybawv-match-all {
+    margin-top: 6px;
+    padding-inline-start: 6px;
+}
+
+.cybawv-panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px -12px -12px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--awv-line);
+}
+
+.awv-app .cybawv-delete-rules {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: var(--awv-ctl);
+    padding-block: 4px;
+    padding-inline: 4px 8px;
+    color: var(--awv-danger);
+}
+
+.awv-app .cybawv-delete-rules:hover {
+    background: var(--awv-danger-wash);
+    text-decoration: underline;
+}
+
+@media (max-width: 960px) {
     .cybawv-rule {
-        flex-direction: column;
+        --awv-remove: 44px;
     }
 
-    .cybawv-rule select,
-    .cybawv-rule-values,
-    .cybawv-rule-taxonomy,
-    .cybawv-rule-value,
-    .cybawv-rule-value-container,
-    .cybawv-role-control,
-    .cybawv-taxonomy-control {
-        width: 100%;
-        max-width: none;
+    .awv-app .cybawv-descendants-option {
+        margin-inline-start: 34px;
+    }
+}
+
+@media (max-width: 340px) {
+    .wp-core-ui .awv-app .awv-sel.has-i .cybawv-rule-type {
+        padding-inline-end: 22px;
+    }
+}
+
+/* Very narrow: the short "is —" gives way so the type name stays whole. */
+@container awv (max-width: 330px) {
+    .cybawv-rule.is-bare {
+        grid-template-areas: "type type type remove";
     }
 
-    .cybawv-rule-options {
-        padding-inline-start: 0;
+    .cybawv-rule.is-bare > :is(.cybawv-rule-label, .cybawv-rule-value-container) {
+        display: none;
+    }
+}
+
+@container awv (min-width: 480px) {
+    .cybawv-rule,
+    .cybawv-rule.is-bare {
+        grid-template-areas: "type is value remove" "options options options options";
+        grid-template-columns: minmax(150px, .8fr) auto minmax(0, 1.2fr) var(--awv-remove);
+    }
+
+    .cybawv-rule.is-bare {
+        grid-template-areas: "type is value remove";
+    }
+
+    .cybawv-rule:has(.cybawv-rule-values) > :is(.awv-type, .cybawv-rule-remove) {
+        align-self: start;
+    }
+}
+
+@media (forced-colors: active) {
+    .awv-tree .on {
+        fill: Highlight;
+    }
+
+    .wp-core-ui .awv-app input[type="checkbox"]:checked {
+        forced-color-adjust: none;
     }
 }

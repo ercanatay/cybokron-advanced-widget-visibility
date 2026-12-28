@@ -1,9 +1,9 @@
 # Swedish translation for Cybokron Advanced Widget Visibility
 msgid ""
 msgstr ""
-"Project-Id-Version: Cybokron Advanced Widget Visibility 1.9.2\n"
+"Project-Id-Version: Cybokron Advanced Widget Visibility 1.10.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ercanatay/cybokron-advanced-widget-visibility/issues\n"
-"POT-Creation-Date: 2026-12-28T11:45:42+00:00\n"
+"POT-Creation-Date: 2026-12-28T14:23:38+00:00\n"
 "PO-Revision-Date: 2026-12-28 12:00+0000\n"
 "Language: sv_SE\n"
 "MIME-Version: 1.0\n"
@@ -31,65 +31,66 @@ msgstr "Styr widgetsynlighet baserat på sidor, inlägg och kategorier med fullt
 msgid "Ercan ATAY"
 msgstr ""
 
-#: includes/class-admin-page.php:40 includes/class-admin-page.php:41
+#: includes/class-admin-page.php:41 includes/class-admin-page.php:42
 msgid "Widget Visibility"
 msgstr "Widgetsynlighet"
 
-#: includes/class-admin-page.php:62
-msgid "Settings"
-msgstr "Inställningar"
-
-#: includes/class-admin-page.php:69
+#: includes/class-admin-page.php:109
 msgid "Global Bypass"
 msgstr "Global förbikoppling"
 
-#: includes/class-admin-page.php:77
-msgid "Maximum Rules Per Widget"
-msgstr "Maximalt antal regler per widget"
-
-#: includes/class-admin-page.php:85
-msgid "Uninstall"
-msgstr "Avinstallera"
-
-#: includes/class-admin-page.php:127
+#: includes/class-admin-page.php:117
 msgid "Temporarily disable all visibility rules for administrators"
 msgstr "Inaktivera tillfälligt alla synlighetsregler för administratörer"
 
-#: includes/class-admin-page.php:130
+#: includes/class-admin-page.php:121
 msgid "Users who can manage widgets see every widget. Visitors are not affected. Useful for debugging."
 msgstr "Användare som kan hantera widgets ser alla widgets. Besökare påverkas inte. Användbart för felsökning."
+
+#: includes/class-admin-page.php:136
+msgid "Maximum Rules Per Widget"
+msgstr "Maximalt antal regler per widget"
 
 #: includes/class-admin-page.php:151
 msgid "Maximum number of visibility rules allowed per widget."
 msgstr "Maximalt antal synlighetsregler som tillåts per widget."
 
-#: includes/class-admin-page.php:168
+#: includes/class-admin-page.php:164
+msgid "Uninstall"
+msgstr "Avinstallera"
+
+#: includes/class-admin-page.php:172
 msgid "Delete visibility data when plugin is uninstalled"
 msgstr "Radera synlighetsdata när insticksprogrammet avinstalleras"
 
-#: includes/class-admin-page.php:171
+#: includes/class-admin-page.php:176
 msgid "Warning: This action cannot be undone."
 msgstr "Varning: Den här åtgärden kan inte ångras."
 
 #. translators: %s: version number
-#: includes/class-admin-page.php:195
+#: includes/class-admin-page.php:203
 #, php-format
 msgid "Version %s"
 msgstr "Version %s"
 
-#: includes/class-admin-page.php:207
+#: includes/class-admin-page.php:217
+msgid "Settings"
+msgstr "Inställningar"
+
+#: includes/class-admin-page.php:230
 msgid "Quick Links"
 msgstr "Snabblänkar"
 
-#: includes/class-admin-page.php:211
+#: includes/class-admin-page.php:234
 msgid "Manage Widgets"
 msgstr "Hantera widgets"
 
-#: includes/class-admin-page.php:216
+#: includes/class-admin-page.php:240
 msgid "Support"
 msgstr "Support"
 
-#: includes/class-visibility-admin.php:74 includes/class-visibility-admin.php:350
+#: includes/class-visibility-admin.php:74
+#: includes/class-visibility-admin.php:352
 msgid "Visibility"
 msgstr "Synlighet"
 
@@ -177,7 +178,8 @@ msgstr "Välj en term..."
 msgid "Select one or more roles..."
 msgstr "Välj en eller flera roller..."
 
-#: includes/class-visibility-admin.php:96 includes/class-visibility-admin.php:353
+#: includes/class-visibility-admin.php:96
+#: includes/class-visibility-admin.php:356
 msgid "Configured"
 msgstr "Konfigurerad"
 
@@ -234,13 +236,17 @@ msgid "The maximum number of conditions has been reached."
 msgstr "Det maximala antalet villkor har nåtts."
 
 #: includes/class-visibility-admin.php:110
+msgid "No conditions. This widget is always shown."
+msgstr "Inga villkor. Denna widget visas alltid."
+
+#: includes/class-visibility-admin.php:111
 msgid "Logged-out visitors have no role, so they never match this condition."
 msgstr "Utloggade besökare har ingen roll och matchar därför aldrig det här villkoret."
 
-#: includes/class-visibility-admin.php:447
+#: includes/class-visibility-admin.php:450
 msgid "The visibility conditions were incomplete or over the limit. The previous conditions were kept."
 msgstr "Synlighetsvillkoren var ofullständiga eller överskred gränsen. De tidigare villkoren behölls."
 
-#: includes/class-visibility-admin.php:450
+#: includes/class-visibility-admin.php:453
 msgid "Visibility conditions that were incomplete or over the limit were not saved."
 msgstr "Synlighetsvillkor som var ofullständiga eller överskred gränsen sparades inte."
