@@ -26,3 +26,4 @@ phpunit.xml.dist
 blueprint.json
 *.zip
 *.log
+docs
