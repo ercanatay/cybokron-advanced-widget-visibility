@@ -79,9 +79,11 @@
         color: #72aee6;
     }
 
-    /* The widget form around the panel stays light, so the panel brings its own surface. */
+    /* The widget form around the panel stays light, so the panel brings its own surface.
+       It reaches into the padding of the form and leaves the same width for the controls. */
     .cybawv-visibility-wrapper.awv-app {
-        padding: 12px;
+        margin-inline: -10px;
+        padding: 12px 9px;
         background: var(--awv-surface);
         border: 1px solid var(--awv-line);
         border-radius: 6px;
@@ -105,6 +107,7 @@
 .wp-core-ui .awv-app :where(h1, h2, h3, p, ul, li) {
     margin: 0;
     padding: 0;
+    font-family: inherit;
     font-size: inherit;
     line-height: inherit;
 }
@@ -237,6 +240,11 @@
     line-height: 1.4;
     vertical-align: baseline;
     cursor: pointer;
+}
+
+.awv-check > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 /* ==== Settings page ==== */
