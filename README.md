@@ -117,6 +117,22 @@ git clone https://github.com/ercanatay/cybokron-advanced-widget-visibility.git
 
 ## Screenshots
 
+All screenshots use demo data.
+
+### Settings
+
+![Plugin settings page with Global Bypass, Maximum Rules Per Widget and Uninstall options](docs/screenshots/settings.png)
+
+### Widget visibility rules
+
+![Widget visibility panel with Page, Category and User Role rules](docs/screenshots/widget-visibility-rules.png)
+
+### Mobile
+
+| Settings | Widget visibility rules |
+|---|---|
+| ![Settings page on a 390 px wide screen](docs/screenshots/settings-mobile.png) | ![Widget visibility panel on a 390 px wide screen](docs/screenshots/widget-visibility-mobile.png) |
+
 ### Visibility Panel
 The visibility panel appears below each widget with:
 - Show/Hide dropdown
