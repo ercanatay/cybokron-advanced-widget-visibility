@@ -76,6 +76,7 @@ function reset_wp() {
         'parents' => [],
         'post_terms' => [],
         'menu' => [],
+        'styles' => [],
         'term_queries' => 0,
         'sites' => null,
         'blog' => 1,
@@ -277,11 +278,21 @@ function __($text, $domain = '') {
 function esc_html_e($text, $domain = '') {
     echo esc_html($text);
 }
+function esc_html__($text, $domain = '') {
+    return esc_html($text);
+}
+function esc_url($url) {
+    return esc_attr($url);
+}
+function checked($checked) {
+    echo $checked ? " checked='checked'" : '';
+}
 
 // Admin.
 define('CYBAWV_PLUGIN_URL', 'http://example.test/');
 define('CYBAWV_VERSION', 'test');
-function wp_enqueue_style() {
+function wp_enqueue_style($handle) {
+    $GLOBALS['wp']['styles'][] = $handle;
 }
 function wp_enqueue_script() {
 }
@@ -290,6 +301,18 @@ function wp_localize_script($handle, $name, $data) {
 }
 function add_menu_page($page_title, $menu_title, $capability) {
     $GLOBALS['wp']['menu'][] = $capability;
+}
+function admin_url($path) {
+    return 'http://example.test/wp-admin/' . $path;
+}
+function settings_fields($group) {
+    echo "<input type='hidden' name='option_page' value='" . esc_attr($group) . "'>";
+}
+function settings_errors() {
+    echo '<div class="notice notice-success"></div>';
+}
+function submit_button() {
+    echo '<p class="submit"><input type="submit" name="submit" id="submit" class="button button-primary" value="Save Changes"></p>';
 }
 
 // Multisite.

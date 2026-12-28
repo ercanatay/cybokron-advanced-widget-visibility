@@ -1,9 +1,9 @@
 # Czech translation for Cybokron Advanced Widget Visibility
 msgid ""
 msgstr ""
-"Project-Id-Version: Cybokron Advanced Widget Visibility 1.9.2\n"
+"Project-Id-Version: Cybokron Advanced Widget Visibility 1.10.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ercanatay/cybokron-advanced-widget-visibility/issues\n"
-"POT-Creation-Date: 2026-12-28T11:45:42+00:00\n"
+"POT-Creation-Date: 2026-12-28T14:23:38+00:00\n"
 "PO-Revision-Date: 2026-12-28 12:00+0000\n"
 "Language: cs_CZ\n"
 "MIME-Version: 1.0\n"
@@ -31,65 +31,66 @@ msgstr "Řiďte viditelnost widgetů podle stránek, příspěvků a kategorií,
 msgid "Ercan ATAY"
 msgstr ""
 
-#: includes/class-admin-page.php:40 includes/class-admin-page.php:41
+#: includes/class-admin-page.php:41 includes/class-admin-page.php:42
 msgid "Widget Visibility"
 msgstr "Viditelnost widgetů"
 
-#: includes/class-admin-page.php:62
-msgid "Settings"
-msgstr "Nastavení"
-
-#: includes/class-admin-page.php:69
+#: includes/class-admin-page.php:109
 msgid "Global Bypass"
 msgstr "Globální obejití"
 
-#: includes/class-admin-page.php:77
-msgid "Maximum Rules Per Widget"
-msgstr "Maximální počet pravidel na widget"
-
-#: includes/class-admin-page.php:85
-msgid "Uninstall"
-msgstr "Odinstalovat"
-
-#: includes/class-admin-page.php:127
+#: includes/class-admin-page.php:117
 msgid "Temporarily disable all visibility rules for administrators"
 msgstr "Dočasně vypnout všechna pravidla viditelnosti pro administrátory"
 
-#: includes/class-admin-page.php:130
+#: includes/class-admin-page.php:121
 msgid "Users who can manage widgets see every widget. Visitors are not affected. Useful for debugging."
 msgstr "Uživatelé, kteří mohou spravovat widgety, uvidí každý widget. Návštěvníky to neovlivní. Užitečné pro ladění."
+
+#: includes/class-admin-page.php:136
+msgid "Maximum Rules Per Widget"
+msgstr "Maximální počet pravidel na widget"
 
 #: includes/class-admin-page.php:151
 msgid "Maximum number of visibility rules allowed per widget."
 msgstr "Maximální počet pravidel viditelnosti povolených pro jeden widget."
 
-#: includes/class-admin-page.php:168
+#: includes/class-admin-page.php:164
+msgid "Uninstall"
+msgstr "Odinstalovat"
+
+#: includes/class-admin-page.php:172
 msgid "Delete visibility data when plugin is uninstalled"
 msgstr "Smazat data viditelnosti při odinstalaci pluginu"
 
-#: includes/class-admin-page.php:171
+#: includes/class-admin-page.php:176
 msgid "Warning: This action cannot be undone."
 msgstr "Upozornění: Tuto akci nelze vrátit zpět."
 
 #. translators: %s: version number
-#: includes/class-admin-page.php:195
+#: includes/class-admin-page.php:203
 #, php-format
 msgid "Version %s"
 msgstr "Verze %s"
 
-#: includes/class-admin-page.php:207
+#: includes/class-admin-page.php:217
+msgid "Settings"
+msgstr "Nastavení"
+
+#: includes/class-admin-page.php:230
 msgid "Quick Links"
 msgstr "Rychlé odkazy"
 
-#: includes/class-admin-page.php:211
+#: includes/class-admin-page.php:234
 msgid "Manage Widgets"
 msgstr "Spravovat widgety"
 
-#: includes/class-admin-page.php:216
+#: includes/class-admin-page.php:240
 msgid "Support"
 msgstr "Podpora"
 
-#: includes/class-visibility-admin.php:74 includes/class-visibility-admin.php:350
+#: includes/class-visibility-admin.php:74
+#: includes/class-visibility-admin.php:352
 msgid "Visibility"
 msgstr "Viditelnost"
 
@@ -177,7 +178,8 @@ msgstr "Vyberte termín..."
 msgid "Select one or more roles..."
 msgstr "Vyberte jednu nebo více rolí..."
 
-#: includes/class-visibility-admin.php:96 includes/class-visibility-admin.php:353
+#: includes/class-visibility-admin.php:96
+#: includes/class-visibility-admin.php:356
 msgid "Configured"
 msgstr "Nakonfigurováno"
 
@@ -234,13 +236,17 @@ msgid "The maximum number of conditions has been reached."
 msgstr "Byl dosažen maximální počet podmínek."
 
 #: includes/class-visibility-admin.php:110
+msgid "No conditions. This widget is always shown."
+msgstr "Žádné podmínky. Tento widget se vždy zobrazuje."
+
+#: includes/class-visibility-admin.php:111
 msgid "Logged-out visitors have no role, so they never match this condition."
 msgstr "Odhlášení návštěvníci nemají roli, takže tuto podmínku nikdy nesplní."
 
-#: includes/class-visibility-admin.php:447
+#: includes/class-visibility-admin.php:450
 msgid "The visibility conditions were incomplete or over the limit. The previous conditions were kept."
 msgstr "Podmínky viditelnosti byly neúplné nebo překračovaly limit. Předchozí podmínky byly zachovány."
 
-#: includes/class-visibility-admin.php:450
+#: includes/class-visibility-admin.php:453
 msgid "Visibility conditions that were incomplete or over the limit were not saved."
 msgstr "Podmínky viditelnosti, které byly neúplné nebo překračovaly limit, nebyly uloženy."

@@ -4,7 +4,7 @@
 **Tags:** widget, visibility, descendants, grandchildren, pages
 **Requires at least:** 5.2
 **Tested up to:** 7.2
-**Stable tag:** 1.9.2
+**Stable tag:** 1.10.0
 **Requires PHP:** 7.4
 **License:** GPLv2 or later
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html
@@ -182,6 +182,14 @@ Rules based on login state or user role need a cache that is bypassed or separat
 A page rule matches only the selected page. Add a condition for each translation.
 
 ## Changelog
+
+### 1.10.0 (2026-12-28)
+- Design: New look for the settings page and the Visibility panel, with one icon per condition type and a small diagram that shows which levels a condition includes.
+- Design: The panel adapts to its own width, so it fits the Widgets screen, the Customizer sidebar and phones. Controls are at least 44 pixels high on small screens.
+- Design: Dark colors follow the color scheme of the operating system or browser. Right-to-left languages are mirrored.
+- Accessibility: Conditions without a value are marked before you click "Done", settings are linked to their descriptions, focus rings are consistent and the panel respects reduced motion.
+- Changed: The settings page confirms that the settings were saved, and an open panel without conditions says that the widget is always shown.
+- No change to stored rules, settings, permissions or how rules are applied on the frontend.
 
 ### 1.9.2 (2026-12-28)
 - Security: A visibility rule is no longer deleted when its role, taxonomy, page or term cannot be found while saving. The rule is kept and shown as "currently unavailable".

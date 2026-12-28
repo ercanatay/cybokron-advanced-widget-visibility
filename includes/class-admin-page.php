@@ -30,6 +30,7 @@ class Cybawv_Admin_Page {
     public function __construct() {
         add_action('admin_menu', [$this, 'add_menu_page']);
         add_action('admin_init', [$this, 'register_settings']);
+        add_action('admin_enqueue_scripts', [$this, 'enqueue_assets']);
     }
 
     /**
@@ -48,6 +49,24 @@ class Cybawv_Admin_Page {
     }
 
     /**
+     * Enqueue the stylesheet on the settings page.
+     *
+     * @param string $hook Current admin page.
+     */
+    public function enqueue_assets($hook) {
+        if ('toplevel_page_cybawv-settings' !== $hook) {
+            return;
+        }
+
+        wp_enqueue_style(
+            'cybawv-admin-css',
+            CYBAWV_PLUGIN_URL . 'assets/css/admin.css',
+            ['dashicons'],
+            CYBAWV_VERSION
+        );
+    }
+
+    /**
      * Register settings using the Settings API.
      */
     public function register_settings() {
@@ -55,37 +74,6 @@ class Cybawv_Admin_Page {
             'cybawv_settings_group',
             $this->option_name,
             ['sanitize_callback' => [$this, 'sanitize_settings']]
-        );
-
-        add_settings_section(
-            'cybawv_main_section',
-            __('Settings', 'cybokron-advanced-widget-visibility'),
-            '__return_false',
-            'cybawv-settings'
-        );
-
-        add_settings_field(
-            'cybawv_global_bypass',
-            __('Global Bypass', 'cybokron-advanced-widget-visibility'),
-            [$this, 'render_global_bypass_field'],
-            'cybawv-settings',
-            'cybawv_main_section'
-        );
-
-        add_settings_field(
-            'cybawv_max_rules',
-            __('Maximum Rules Per Widget', 'cybokron-advanced-widget-visibility'),
-            [$this, 'render_max_rules_field'],
-            'cybawv-settings',
-            'cybawv_main_section'
-        );
-
-        add_settings_field(
-            'cybawv_delete_data',
-            __('Uninstall', 'cybokron-advanced-widget-visibility'),
-            [$this, 'render_delete_data_field'],
-            'cybawv-settings',
-            'cybawv_main_section'
         );
     }
 
@@ -113,63 +101,82 @@ class Cybawv_Admin_Page {
     }
 
     /**
-     * Render the global bypass field.
+     * Render the global bypass row.
      */
-    public function render_global_bypass_field() {
-        $settings = get_option($this->option_name, []);
-        $checked = !empty($settings['global_bypass']);
+    private function render_global_bypass_row($settings) {
         ?>
-        <label>
-            <input type="checkbox"
-                   name="<?php echo esc_attr($this->option_name); ?>[global_bypass]"
-                   value="1"
-                   <?php checked($checked); ?>>
-            <?php esc_html_e('Temporarily disable all visibility rules for administrators', 'cybokron-advanced-widget-visibility'); ?>
-        </label>
-        <p class="description">
-            <?php esc_html_e('Users who can manage widgets see every widget. Visitors are not affected. Useful for debugging.', 'cybokron-advanced-widget-visibility'); ?>
-        </p>
+        <div class="awv-row awv-bypass">
+            <h3 id="cybawv-bypass-title"><?php esc_html_e('Global Bypass', 'cybokron-advanced-widget-visibility'); ?></h3>
+            <div role="group" aria-labelledby="cybawv-bypass-title">
+                <label class="awv-check">
+                    <input type="checkbox"
+                           name="<?php echo esc_attr($this->option_name); ?>[global_bypass]"
+                           value="1"
+                           aria-describedby="cybawv-bypass-description"
+                           <?php checked(!empty($settings['global_bypass'])); ?>>
+                    <span><?php esc_html_e('Temporarily disable all visibility rules for administrators', 'cybokron-advanced-widget-visibility'); ?></span>
+                </label>
+                <p class="description" id="cybawv-bypass-description">
+                    <span class="awv-i dashicons dashicons-warning" aria-hidden="true"></span>
+                    <span><?php esc_html_e('Users who can manage widgets see every widget. Visitors are not affected. Useful for debugging.', 'cybokron-advanced-widget-visibility'); ?></span>
+                </p>
+            </div>
+        </div>
         <?php
     }
 
     /**
-     * Render the max rules field.
+     * Render the max rules row.
      */
-    public function render_max_rules_field() {
-        $settings = get_option($this->option_name, []);
+    private function render_max_rules_row($settings) {
         $max_rules = isset($settings['max_rules']) ? absint($settings['max_rules']) : 50;
         $max_rules = max(1, min(200, $max_rules));
         ?>
-        <input type="number"
-               name="<?php echo esc_attr($this->option_name); ?>[max_rules]"
-               value="<?php echo esc_attr($max_rules); ?>"
-               min="1"
-               max="200"
-               step="1"
-               class="small-text">
-        <p class="description">
-            <?php esc_html_e('Maximum number of visibility rules allowed per widget.', 'cybokron-advanced-widget-visibility'); ?>
-        </p>
+        <div class="awv-row">
+            <h3><label for="cybawv-max-rules"><?php esc_html_e('Maximum Rules Per Widget', 'cybokron-advanced-widget-visibility'); ?></label></h3>
+            <div>
+                <p class="awv-num">
+                    <input type="number"
+                           id="cybawv-max-rules"
+                           name="<?php echo esc_attr($this->option_name); ?>[max_rules]"
+                           value="<?php echo esc_attr($max_rules); ?>"
+                           min="1"
+                           max="200"
+                           step="1"
+                           class="small-text"
+                           aria-describedby="cybawv-max-rules-description">
+                    <span>1–200</span>
+                </p>
+                <p class="description" id="cybawv-max-rules-description">
+                    <?php esc_html_e('Maximum number of visibility rules allowed per widget.', 'cybokron-advanced-widget-visibility'); ?>
+                </p>
+            </div>
+        </div>
         <?php
     }
 
     /**
-     * Render the delete data on uninstall field.
+     * Render the delete data on uninstall row.
      */
-    public function render_delete_data_field() {
-        $settings = get_option($this->option_name, []);
-        $checked = !empty($settings['delete_data_on_uninstall']);
+    private function render_delete_data_row($settings) {
         ?>
-        <label>
-            <input type="checkbox"
-                   name="<?php echo esc_attr($this->option_name); ?>[delete_data_on_uninstall]"
-                   value="1"
-                   <?php checked($checked); ?>>
-            <?php esc_html_e('Delete visibility data when plugin is uninstalled', 'cybokron-advanced-widget-visibility'); ?>
-        </label>
-        <p class="description" style="color: #d63638;">
-            <strong>&#9888; <?php esc_html_e('Warning: This action cannot be undone.', 'cybokron-advanced-widget-visibility'); ?></strong>
-        </p>
+        <div class="awv-row">
+            <h3 id="cybawv-uninstall-title"><?php esc_html_e('Uninstall', 'cybokron-advanced-widget-visibility'); ?></h3>
+            <div role="group" aria-labelledby="cybawv-uninstall-title">
+                <label class="awv-check">
+                    <input type="checkbox"
+                           name="<?php echo esc_attr($this->option_name); ?>[delete_data_on_uninstall]"
+                           value="1"
+                           aria-describedby="cybawv-uninstall-description"
+                           <?php checked(!empty($settings['delete_data_on_uninstall'])); ?>>
+                    <span><?php esc_html_e('Delete visibility data when plugin is uninstalled', 'cybokron-advanced-widget-visibility'); ?></span>
+                </label>
+                <p class="description is-warn" id="cybawv-uninstall-description">
+                    <span class="awv-i dashicons dashicons-warning" aria-hidden="true"></span>
+                    <strong><?php esc_html_e('Warning: This action cannot be undone.', 'cybokron-advanced-widget-visibility'); ?></strong>
+                </p>
+            </div>
+        </div>
         <?php
     }
 
@@ -180,43 +187,64 @@ class Cybawv_Admin_Page {
         if (!current_user_can('manage_options')) {
             return;
         }
+
+        $settings = get_option($this->option_name, []);
         ?>
-        <div class="wrap">
-            <h1>
+        <div class="wrap awv-app awv-wrap">
+            <div class="awv-head">
                 <img src="<?php echo esc_url(CYBAWV_PLUGIN_URL . 'assets/images/icon-128x128.png'); ?>"
                      alt=""
                      width="48"
-                     height="48"
-                     style="vertical-align: middle; margin-right: 10px;">
-                <?php echo esc_html('Cybokron Advanced Widget Visibility'); ?>
-            </h1>
-            <p><?php
-                /* translators: %s: version number */
-                printf(esc_html__('Version %s', 'cybokron-advanced-widget-visibility'), esc_html(CYBAWV_VERSION));
-            ?></p>
+                     height="48">
+                <div>
+                    <h1><?php echo esc_html('Cybokron Advanced Widget Visibility'); ?></h1>
+                    <p><?php
+                        /* translators: %s: version number */
+                        printf(esc_html__('Version %s', 'cybokron-advanced-widget-visibility'), esc_html(CYBAWV_VERSION));
+                    ?></p>
+                </div>
+            </div>
+            <hr class="wp-header-end">
+            <?php
+            // WordPress prints "Settings saved." only on pages under the Settings menu.
+            settings_errors();
+            ?>
 
-            <form method="post" action="options.php">
-                <?php
-                settings_fields('cybawv_settings_group');
-                do_settings_sections('cybawv-settings');
-                submit_button();
-                ?>
-            </form>
+            <div class="awv-cols">
+                <form method="post" action="options.php">
+                    <?php settings_fields('cybawv_settings_group'); ?>
+                    <section class="awv-sheet">
+                        <h2><?php esc_html_e('Settings', 'cybokron-advanced-widget-visibility'); ?></h2>
+                        <?php
+                        $this->render_global_bypass_row($settings);
+                        $this->render_max_rules_row($settings);
+                        ?>
+                    </section>
+                    <section class="awv-sheet awv-danger">
+                        <?php $this->render_delete_data_row($settings); ?>
+                    </section>
+                    <?php submit_button(); ?>
+                </form>
 
-            <hr>
-            <h2><?php esc_html_e('Quick Links', 'cybokron-advanced-widget-visibility'); ?></h2>
-            <ul>
-                <li>
-                    &rarr; <a href="<?php echo esc_url(admin_url('widgets.php')); ?>">
-                        <?php esc_html_e('Manage Widgets', 'cybokron-advanced-widget-visibility'); ?>
-                    </a>
-                </li>
-                <li>
-                    &rarr; <a href="https://github.com/ercanatay/cybokron-advanced-widget-visibility/issues" target="_blank" rel="noopener noreferrer">
-                        <?php esc_html_e('Support', 'cybokron-advanced-widget-visibility'); ?>
-                    </a>
-                </li>
-            </ul>
+                <aside class="awv-links" aria-labelledby="cybawv-links-title">
+                    <h2 id="cybawv-links-title"><?php esc_html_e('Quick Links', 'cybokron-advanced-widget-visibility'); ?></h2>
+                    <ul>
+                        <li>
+                            <a href="<?php echo esc_url(admin_url('widgets.php')); ?>">
+                                <span><?php esc_html_e('Manage Widgets', 'cybokron-advanced-widget-visibility'); ?></span>
+                                <span class="awv-arr" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/ercanatay/cybokron-advanced-widget-visibility/issues" target="_blank" rel="noopener noreferrer">
+                                <span><?php esc_html_e('Support', 'cybokron-advanced-widget-visibility'); ?>
+                                    <span class="screen-reader-text"><?php esc_html_e('(opens in a new tab)'); // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- WordPress core text. ?></span></span>
+                                <span class="awv-i dashicons dashicons-external" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
         </div>
         <?php
     }

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Cybokron Advanced Widget Visibility 1.9.2\n"
+"Project-Id-Version: Cybokron Advanced Widget Visibility 1.10.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ercanatay/cybokron-advanced-widget-visibility/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T11:45:42+00:00\n"
+"POT-Creation-Date: 2026-12-28T14:23:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cybokron-advanced-widget-visibility\n"
@@ -35,67 +35,67 @@ msgstr ""
 msgid "Ercan ATAY"
 msgstr ""
 
-#: includes/class-admin-page.php:40
 #: includes/class-admin-page.php:41
+#: includes/class-admin-page.php:42
 msgid "Widget Visibility"
 msgstr ""
 
-#: includes/class-admin-page.php:62
-msgid "Settings"
-msgstr ""
-
-#: includes/class-admin-page.php:69
+#: includes/class-admin-page.php:109
 msgid "Global Bypass"
 msgstr ""
 
-#: includes/class-admin-page.php:77
-msgid "Maximum Rules Per Widget"
-msgstr ""
-
-#: includes/class-admin-page.php:85
-msgid "Uninstall"
-msgstr ""
-
-#: includes/class-admin-page.php:127
+#: includes/class-admin-page.php:117
 msgid "Temporarily disable all visibility rules for administrators"
 msgstr ""
 
-#: includes/class-admin-page.php:130
+#: includes/class-admin-page.php:121
 msgid "Users who can manage widgets see every widget. Visitors are not affected. Useful for debugging."
+msgstr ""
+
+#: includes/class-admin-page.php:136
+msgid "Maximum Rules Per Widget"
 msgstr ""
 
 #: includes/class-admin-page.php:151
 msgid "Maximum number of visibility rules allowed per widget."
 msgstr ""
 
-#: includes/class-admin-page.php:168
+#: includes/class-admin-page.php:164
+msgid "Uninstall"
+msgstr ""
+
+#: includes/class-admin-page.php:172
 msgid "Delete visibility data when plugin is uninstalled"
 msgstr ""
 
-#: includes/class-admin-page.php:171
+#: includes/class-admin-page.php:176
 msgid "Warning: This action cannot be undone."
 msgstr ""
 
 #. translators: %s: version number
-#: includes/class-admin-page.php:195
+#: includes/class-admin-page.php:203
 #, php-format
 msgid "Version %s"
 msgstr ""
 
-#: includes/class-admin-page.php:207
+#: includes/class-admin-page.php:217
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin-page.php:230
 msgid "Quick Links"
 msgstr ""
 
-#: includes/class-admin-page.php:211
+#: includes/class-admin-page.php:234
 msgid "Manage Widgets"
 msgstr ""
 
-#: includes/class-admin-page.php:216
+#: includes/class-admin-page.php:240
 msgid "Support"
 msgstr ""
 
 #: includes/class-visibility-admin.php:74
-#: includes/class-visibility-admin.php:350
+#: includes/class-visibility-admin.php:352
 msgid "Visibility"
 msgstr ""
 
@@ -184,7 +184,7 @@ msgid "Select one or more roles..."
 msgstr ""
 
 #: includes/class-visibility-admin.php:96
-#: includes/class-visibility-admin.php:353
+#: includes/class-visibility-admin.php:356
 msgid "Configured"
 msgstr ""
 
@@ -241,13 +241,17 @@ msgid "The maximum number of conditions has been reached."
 msgstr ""
 
 #: includes/class-visibility-admin.php:110
+msgid "No conditions. This widget is always shown."
+msgstr ""
+
+#: includes/class-visibility-admin.php:111
 msgid "Logged-out visitors have no role, so they never match this condition."
 msgstr ""
 
-#: includes/class-visibility-admin.php:447
+#: includes/class-visibility-admin.php:450
 msgid "The visibility conditions were incomplete or over the limit. The previous conditions were kept."
 msgstr ""
 
-#: includes/class-visibility-admin.php:450
+#: includes/class-visibility-admin.php:453
 msgid "Visibility conditions that were incomplete or over the limit were not saved."
 msgstr ""

@@ -1,9 +1,9 @@
 # Chinese Traditional translation for Cybokron Advanced Widget Visibility
 msgid ""
 msgstr ""
-"Project-Id-Version: Cybokron Advanced Widget Visibility 1.9.2\n"
+"Project-Id-Version: Cybokron Advanced Widget Visibility 1.10.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ercanatay/cybokron-advanced-widget-visibility/issues\n"
-"POT-Creation-Date: 2026-12-28T11:45:42+00:00\n"
+"POT-Creation-Date: 2026-12-28T14:23:38+00:00\n"
 "PO-Revision-Date: 2026-12-28 12:00+0000\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
@@ -31,65 +31,66 @@ msgstr "依頁面、文章、分類控制小工具的顯示與隱藏，並完整
 msgid "Ercan ATAY"
 msgstr ""
 
-#: includes/class-admin-page.php:40 includes/class-admin-page.php:41
+#: includes/class-admin-page.php:41 includes/class-admin-page.php:42
 msgid "Widget Visibility"
 msgstr "小工具可見性"
 
-#: includes/class-admin-page.php:62
-msgid "Settings"
-msgstr "設定"
-
-#: includes/class-admin-page.php:69
+#: includes/class-admin-page.php:109
 msgid "Global Bypass"
 msgstr "全域略過"
 
-#: includes/class-admin-page.php:77
-msgid "Maximum Rules Per Widget"
-msgstr "每個小工具的最大規則數"
-
-#: includes/class-admin-page.php:85
-msgid "Uninstall"
-msgstr "解除安裝"
-
-#: includes/class-admin-page.php:127
+#: includes/class-admin-page.php:117
 msgid "Temporarily disable all visibility rules for administrators"
 msgstr "暫時停用管理員的所有可見性規則"
 
-#: includes/class-admin-page.php:130
+#: includes/class-admin-page.php:121
 msgid "Users who can manage widgets see every widget. Visitors are not affected. Useful for debugging."
 msgstr "可管理小工具的使用者會看到所有小工具。訪客不受影響。適用於除錯。"
+
+#: includes/class-admin-page.php:136
+msgid "Maximum Rules Per Widget"
+msgstr "每個小工具的最大規則數"
 
 #: includes/class-admin-page.php:151
 msgid "Maximum number of visibility rules allowed per widget."
 msgstr "每個小工具允許的可見性規則數量上限。"
 
-#: includes/class-admin-page.php:168
+#: includes/class-admin-page.php:164
+msgid "Uninstall"
+msgstr "解除安裝"
+
+#: includes/class-admin-page.php:172
 msgid "Delete visibility data when plugin is uninstalled"
 msgstr "外掛解除安裝時刪除可見性資料"
 
-#: includes/class-admin-page.php:171
+#: includes/class-admin-page.php:176
 msgid "Warning: This action cannot be undone."
 msgstr "警告：此操作無法復原。"
 
 #. translators: %s: version number
-#: includes/class-admin-page.php:195
+#: includes/class-admin-page.php:203
 #, php-format
 msgid "Version %s"
 msgstr "版本 %s"
 
-#: includes/class-admin-page.php:207
+#: includes/class-admin-page.php:217
+msgid "Settings"
+msgstr "設定"
+
+#: includes/class-admin-page.php:230
 msgid "Quick Links"
 msgstr "快速連結"
 
-#: includes/class-admin-page.php:211
+#: includes/class-admin-page.php:234
 msgid "Manage Widgets"
 msgstr "管理小工具"
 
-#: includes/class-admin-page.php:216
+#: includes/class-admin-page.php:240
 msgid "Support"
 msgstr "支援"
 
-#: includes/class-visibility-admin.php:74 includes/class-visibility-admin.php:350
+#: includes/class-visibility-admin.php:74
+#: includes/class-visibility-admin.php:352
 msgid "Visibility"
 msgstr "可見性"
 
@@ -177,7 +178,8 @@ msgstr "選擇項目..."
 msgid "Select one or more roles..."
 msgstr "選擇一個或多個角色..."
 
-#: includes/class-visibility-admin.php:96 includes/class-visibility-admin.php:353
+#: includes/class-visibility-admin.php:96
+#: includes/class-visibility-admin.php:356
 msgid "Configured"
 msgstr "已設定"
 
@@ -234,13 +236,17 @@ msgid "The maximum number of conditions has been reached."
 msgstr "已達到條件數量上限。"
 
 #: includes/class-visibility-admin.php:110
+msgid "No conditions. This widget is always shown."
+msgstr "無條件。此小工具始終顯示。"
+
+#: includes/class-visibility-admin.php:111
 msgid "Logged-out visitors have no role, so they never match this condition."
 msgstr "未登入的訪客沒有角色，因此永遠不符合此條件。"
 
-#: includes/class-visibility-admin.php:447
+#: includes/class-visibility-admin.php:450
 msgid "The visibility conditions were incomplete or over the limit. The previous conditions were kept."
 msgstr "可見性條件不完整或超過上限。已保留先前的條件。"
 
-#: includes/class-visibility-admin.php:450
+#: includes/class-visibility-admin.php:453
 msgid "Visibility conditions that were incomplete or over the limit were not saved."
 msgstr "不完整或超過上限的可見性條件未被儲存。"

@@ -1,9 +1,9 @@
 # Korean translation for Cybokron Advanced Widget Visibility
 msgid ""
 msgstr ""
-"Project-Id-Version: Cybokron Advanced Widget Visibility 1.9.2\n"
+"Project-Id-Version: Cybokron Advanced Widget Visibility 1.10.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ercanatay/cybokron-advanced-widget-visibility/issues\n"
-"POT-Creation-Date: 2026-12-28T11:45:42+00:00\n"
+"POT-Creation-Date: 2026-12-28T14:23:38+00:00\n"
 "PO-Revision-Date: 2026-12-28 12:00+0000\n"
 "Language: ko_KR\n"
 "MIME-Version: 1.0\n"
@@ -31,65 +31,66 @@ msgstr "페이지, 글, 카테고리를 기준으로 위젯 표시 여부를 제
 msgid "Ercan ATAY"
 msgstr ""
 
-#: includes/class-admin-page.php:40 includes/class-admin-page.php:41
+#: includes/class-admin-page.php:41 includes/class-admin-page.php:42
 msgid "Widget Visibility"
 msgstr "위젯 표시 설정"
 
-#: includes/class-admin-page.php:62
-msgid "Settings"
-msgstr "설정"
-
-#: includes/class-admin-page.php:69
+#: includes/class-admin-page.php:109
 msgid "Global Bypass"
 msgstr "전역 우회"
 
-#: includes/class-admin-page.php:77
-msgid "Maximum Rules Per Widget"
-msgstr "위젯당 최대 규칙 수"
-
-#: includes/class-admin-page.php:85
-msgid "Uninstall"
-msgstr "제거"
-
-#: includes/class-admin-page.php:127
+#: includes/class-admin-page.php:117
 msgid "Temporarily disable all visibility rules for administrators"
 msgstr "관리자에 대해 모든 표시 규칙을 일시적으로 비활성화"
 
-#: includes/class-admin-page.php:130
+#: includes/class-admin-page.php:121
 msgid "Users who can manage widgets see every widget. Visitors are not affected. Useful for debugging."
 msgstr "위젯을 관리할 수 있는 사용자는 모든 위젯을 볼 수 있습니다. 방문자에게는 영향을 주지 않습니다. 디버깅에 유용합니다."
+
+#: includes/class-admin-page.php:136
+msgid "Maximum Rules Per Widget"
+msgstr "위젯당 최대 규칙 수"
 
 #: includes/class-admin-page.php:151
 msgid "Maximum number of visibility rules allowed per widget."
 msgstr "위젯 하나에 허용되는 표시 규칙의 최대 개수입니다."
 
-#: includes/class-admin-page.php:168
+#: includes/class-admin-page.php:164
+msgid "Uninstall"
+msgstr "제거"
+
+#: includes/class-admin-page.php:172
 msgid "Delete visibility data when plugin is uninstalled"
 msgstr "플러그인을 제거할 때 표시 설정 데이터 삭제"
 
-#: includes/class-admin-page.php:171
+#: includes/class-admin-page.php:176
 msgid "Warning: This action cannot be undone."
 msgstr "경고: 이 작업은 되돌릴 수 없습니다."
 
 #. translators: %s: version number
-#: includes/class-admin-page.php:195
+#: includes/class-admin-page.php:203
 #, php-format
 msgid "Version %s"
 msgstr "버전 %s"
 
-#: includes/class-admin-page.php:207
+#: includes/class-admin-page.php:217
+msgid "Settings"
+msgstr "설정"
+
+#: includes/class-admin-page.php:230
 msgid "Quick Links"
 msgstr "빠른 링크"
 
-#: includes/class-admin-page.php:211
+#: includes/class-admin-page.php:234
 msgid "Manage Widgets"
 msgstr "위젯 관리"
 
-#: includes/class-admin-page.php:216
+#: includes/class-admin-page.php:240
 msgid "Support"
 msgstr "지원"
 
-#: includes/class-visibility-admin.php:74 includes/class-visibility-admin.php:350
+#: includes/class-visibility-admin.php:74
+#: includes/class-visibility-admin.php:352
 msgid "Visibility"
 msgstr "표시 설정"
 
@@ -177,7 +178,8 @@ msgstr "용어 선택..."
 msgid "Select one or more roles..."
 msgstr "하나 이상의 역할 선택..."
 
-#: includes/class-visibility-admin.php:96 includes/class-visibility-admin.php:353
+#: includes/class-visibility-admin.php:96
+#: includes/class-visibility-admin.php:356
 msgid "Configured"
 msgstr "설정됨"
 
@@ -234,13 +236,17 @@ msgid "The maximum number of conditions has been reached."
 msgstr "최대 조건 수에 도달했습니다."
 
 #: includes/class-visibility-admin.php:110
+msgid "No conditions. This widget is always shown."
+msgstr "조건이 없습니다. 이 위젯은 항상 표시됩니다."
+
+#: includes/class-visibility-admin.php:111
 msgid "Logged-out visitors have no role, so they never match this condition."
 msgstr "로그아웃한 방문자는 역할이 없으므로 이 조건에 일치하지 않습니다."
 
-#: includes/class-visibility-admin.php:447
+#: includes/class-visibility-admin.php:450
 msgid "The visibility conditions were incomplete or over the limit. The previous conditions were kept."
 msgstr "표시 조건이 불완전하거나 최대 개수를 초과했습니다. 이전 조건은 유지되었습니다."
 
-#: includes/class-visibility-admin.php:450
+#: includes/class-visibility-admin.php:453
 msgid "Visibility conditions that were incomplete or over the limit were not saved."
 msgstr "불완전하거나 최대 개수를 초과한 표시 조건은 저장되지 않았습니다."

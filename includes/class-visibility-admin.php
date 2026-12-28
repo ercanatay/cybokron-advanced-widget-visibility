@@ -49,7 +49,7 @@ class Cybawv_Visibility_Admin {
         wp_enqueue_style(
             'cybawv-admin-css',
             CYBAWV_PLUGIN_URL . 'assets/css/admin.css',
-            [],
+            ['dashicons'],
             CYBAWV_VERSION
         );
 
@@ -107,6 +107,7 @@ class Cybawv_Visibility_Admin {
                 'unavailable' => __('currently unavailable', 'cybokron-advanced-widget-visibility'),
                 'incomplete' => __('Select a value for every condition or remove the empty ones.', 'cybokron-advanced-widget-visibility'),
                 'limitReached' => __('The maximum number of conditions has been reached.', 'cybokron-advanced-widget-visibility'),
+                'noConditions' => __('No conditions. This widget is always shown.', 'cybokron-advanced-widget-visibility'),
                 'roleHint' => __('Logged-out visitors have no role, so they never match this condition.', 'cybokron-advanced-widget-visibility'),
             ]
         ]);
@@ -344,18 +345,20 @@ class Cybawv_Visibility_Admin {
         $widget_id = $widget->id;
         $panel_id = 'cybawv-panel-' . $widget_id;
         ?>
-        <div class="cybawv-visibility-wrapper" data-widget-id="<?php echo esc_attr($widget_id); ?>">
+        <div class="cybawv-visibility-wrapper awv-app" data-widget-id="<?php echo esc_attr($widget_id); ?>">
             <p class="cybawv-visibility-toggle">
                 <button type="button" class="button cybawv-visibility-button" aria-expanded="false" aria-controls="<?php echo esc_attr($panel_id); ?>">
-                    <?php esc_html_e('Visibility', 'cybokron-advanced-widget-visibility'); ?>
+                    <span class="awv-i dashicons dashicons-visibility" aria-hidden="true"></span>
+                    <span><?php esc_html_e('Visibility', 'cybokron-advanced-widget-visibility'); ?></span>
+                    <span class="awv-i awv-chev dashicons dashicons-arrow-down" aria-hidden="true"></span>
                 </button>
                 <?php if (!empty($visibility['rules'])): ?>
-                    <span class="cybawv-visibility-status cybawv-has-rules"><?php esc_html_e('Configured', 'cybokron-advanced-widget-visibility'); ?></span>
+                    <span class="cybawv-visibility-status cybawv-has-rules" role="status"><span class="awv-i dashicons dashicons-yes-alt" aria-hidden="true"></span><?php esc_html_e('Configured', 'cybokron-advanced-widget-visibility'); ?></span>
                 <?php endif; ?>
             </p>
 
             <?php if (isset($this->save_notices[$widget_id])): ?>
-                <p class="cybawv-visibility-message" role="alert"><?php echo esc_html($this->save_notices[$widget_id]); ?></p>
+                <p class="cybawv-visibility-message" role="alert"><span class="awv-i dashicons dashicons-warning" aria-hidden="true"></span><span><?php echo esc_html($this->save_notices[$widget_id]); ?></span></p>
             <?php endif; ?>
 
             <div class="cybawv-visibility-panel" id="<?php echo esc_attr($panel_id); ?>" style="display: none;">
