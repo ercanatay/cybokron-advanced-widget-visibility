@@ -1,191 +1,246 @@
 # Hebrew translation for Cybokron Advanced Widget Visibility
 msgid ""
 msgstr ""
-"Project-Id-Version: Cybokron Advanced Widget Visibility 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/ercanatay/widget-visibility-"
-"descendants/issues\n"
-"POT-Creation-Date: 2026-02-09 00:00:00+00:00\n"
+"Project-Id-Version: Cybokron Advanced Widget Visibility 1.9.2\n"
+"Report-Msgid-Bugs-To: https://github.com/ercanatay/cybokron-advanced-widget-visibility/issues\n"
+"POT-Creation-Date: 2026-12-28T11:45:42+00:00\n"
+"PO-Revision-Date: 2026-12-28 12:00+0000\n"
 "Language: he_IL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: includes/class-visibility-admin.php
+#. Plugin Name of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "Cybokron Advanced Widget Visibility"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "https://cybokron.com"
+msgstr ""
+
+#. Description of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "Control widget visibility based on pages, posts, categories with full descendant (grandchildren) support. A Jetpack-free alternative that includes ALL levels of nested pages."
+msgstr "שליטה בנראות ווידג'טים לפי עמודים, פוסטים וקטגוריות, עם תמיכה מלאה בצאצאים (נכדים). חלופה ללא Jetpack הכוללת את כל הרמות של עמודים מקוננים."
+
+#. Author of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "Ercan ATAY"
+msgstr ""
+
+#: includes/class-admin-page.php:40 includes/class-admin-page.php:41
+msgid "Widget Visibility"
+msgstr "נראות ווידג'טים"
+
+#: includes/class-admin-page.php:62
+msgid "Settings"
+msgstr "הגדרות"
+
+#: includes/class-admin-page.php:69
+msgid "Global Bypass"
+msgstr "עקיפה גלובלית"
+
+#: includes/class-admin-page.php:77
+msgid "Maximum Rules Per Widget"
+msgstr "מספר מקסימלי של כללים לכל ווידג'ט"
+
+#: includes/class-admin-page.php:85
+msgid "Uninstall"
+msgstr "הסרה"
+
+#: includes/class-admin-page.php:127
+msgid "Temporarily disable all visibility rules for administrators"
+msgstr "השבתה זמנית של כל כללי הנראות למנהלים"
+
+#: includes/class-admin-page.php:130
+msgid "Users who can manage widgets see every widget. Visitors are not affected. Useful for debugging."
+msgstr "משתמשים שיכולים לנהל ווידג'טים רואים כל ווידג'ט. מבקרים אינם מושפעים. שימושי לאיתור תקלות."
+
+#: includes/class-admin-page.php:151
+msgid "Maximum number of visibility rules allowed per widget."
+msgstr "מספר מקסימלי של כללי נראות המותרים לכל ווידג'ט."
+
+#: includes/class-admin-page.php:168
+msgid "Delete visibility data when plugin is uninstalled"
+msgstr "מחק את נתוני הנראות בעת הסרת התוסף"
+
+#: includes/class-admin-page.php:171
+msgid "Warning: This action cannot be undone."
+msgstr "אזהרה: פעולה זו אינה ניתנת לביטול."
+
+#. translators: %s: version number
+#: includes/class-admin-page.php:195
+#, php-format
+msgid "Version %s"
+msgstr "גרסה %s"
+
+#: includes/class-admin-page.php:207
+msgid "Quick Links"
+msgstr "קישורים מהירים"
+
+#: includes/class-admin-page.php:211
+msgid "Manage Widgets"
+msgstr "ניהול ווידג'טים"
+
+#: includes/class-admin-page.php:216
+msgid "Support"
+msgstr "תמיכה"
+
+#: includes/class-visibility-admin.php:74 includes/class-visibility-admin.php:350
 msgid "Visibility"
 msgstr "נראות"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:75
 msgid "Show"
 msgstr "הצג"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:76
 msgid "Hide"
 msgstr "הסתר"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:77
 msgid "if"
 msgstr "אם"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:78
 msgid "is"
 msgstr "הוא"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:79
 msgid "Page"
 msgstr "עמוד"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:80
 msgid "Category"
 msgstr "קטגוריה"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:81
 msgid "Post Type"
 msgstr "סוג פוסט"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:82
 msgid "Taxonomy"
 msgstr "טקסונומיה"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:83
 msgid "User Role"
-msgstr "User Role"
+msgstr "תפקיד משתמש"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:84
 msgid "Front Page"
-msgstr "Front Page"
+msgstr "דף הבית"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:85
 msgid "Blog"
-msgstr "Blog"
+msgstr "בלוג"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:86
 msgid "Archive"
-msgstr "Archive"
+msgstr "ארכיון"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:87
 msgid "Search"
-msgstr "Search"
+msgstr "חיפוש"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:88
 msgid "404"
 msgstr "404"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:89
 msgid "Single Post"
-msgstr "Single Post"
+msgstr "פוסט בודד"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:90
 msgid "Logged In"
-msgstr "Logged In"
+msgstr "מחובר"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:91
 msgid "Logged Out"
-msgstr "Logged Out"
+msgstr "לא מחובר"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:92
 msgid "Select a post type..."
-msgstr "Select a post type..."
+msgstr "בחר סוג פוסט..."
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:93
 msgid "Select a taxonomy..."
-msgstr "Select a taxonomy..."
+msgstr "בחר טקסונומיה..."
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:94
 msgid "Select a term..."
-msgstr "Select a term..."
+msgstr "בחר מונח..."
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:95
 msgid "Select one or more roles..."
-msgstr "Select one or more roles..."
+msgstr "בחר תפקיד אחד או יותר..."
 
-#: includes/class-visibility-admin.php
-msgid "Include children"
-msgstr "כלול דפי ילד"
-
-#: includes/class-visibility-admin.php
-msgid "Include all descendants"
-msgstr "כלול את כל הצאצאים"
-
-#: includes/class-visibility-admin.php
-msgid "Match all conditions"
-msgstr "התאם לכל התנאים"
-
-#: includes/class-visibility-admin.php
-msgid "Add condition"
-msgstr "הוסף תנאי"
-
-#: includes/class-visibility-admin.php
-msgid "Remove"
-msgstr "הסר"
-
-#: includes/class-visibility-admin.php
-msgid "Done"
-msgstr "סיום"
-
-#: includes/class-visibility-admin.php
-msgid "Delete"
-msgstr "מחק"
-
-#: includes/class-visibility-admin.php
-msgid "Select a page..."
-msgstr "בחר עמוד..."
-
-#: includes/class-visibility-admin.php
-msgid "Select a category..."
-msgstr "בחר קטגוריה..."
-
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:96 includes/class-visibility-admin.php:353
 msgid "Configured"
 msgstr "מוגדר"
 
-#: includes/class-updater-settings.php
-msgid "Widget Visibility Updates"
-msgstr "Widget Visibility Updates"
+#: includes/class-visibility-admin.php:97
+msgid "Include children"
+msgstr "כלול דפי ילד"
 
-#: includes/class-updater-settings.php
-msgid "Update Settings"
-msgstr "Update Settings"
+#: includes/class-visibility-admin.php:98
+msgid "Include all descendants"
+msgstr "כלול את כל הצאצאים"
 
-#: includes/class-updater-settings.php
-msgid "Installed version: %s"
-msgstr "Installed version: %s"
+#: includes/class-visibility-admin.php:99
+msgid "Match all conditions"
+msgstr "התאם לכל התנאים"
 
-#: includes/class-updater-settings.php
-msgid "Enable GitHub updates"
-msgstr "Enable GitHub updates"
+#: includes/class-visibility-admin.php:100
+msgid "Add condition"
+msgstr "הוסף תנאי"
 
-#: includes/class-updater-settings.php
-msgid "Check GitHub releases and deliver updates through WordPress updater."
-msgstr "Check GitHub releases and deliver updates through WordPress updater."
+#: includes/class-visibility-admin.php:101
+msgid "Remove"
+msgstr "הסר"
 
-#: includes/class-updater-settings.php
-msgid "Update channel"
-msgstr "Update channel"
+#: includes/class-visibility-admin.php:102
+msgid "Done"
+msgstr "סיום"
 
-#: includes/class-updater-settings.php
-msgid "Stable (recommended)"
-msgstr "Stable (recommended)"
+#: includes/class-visibility-admin.php:103
+msgid "Delete"
+msgstr "מחק"
 
-#: includes/class-updater-settings.php
-msgid "Beta (includes prereleases)"
-msgstr "Beta (includes prereleases)"
+#: includes/class-visibility-admin.php:104
+msgid "Select a page..."
+msgstr "בחר עמוד..."
 
-#: includes/class-updater-settings.php
-msgid "Choose which GitHub releases are eligible for updates."
-msgstr "Choose which GitHub releases are eligible for updates."
+#: includes/class-visibility-admin.php:105
+msgid "Select a category..."
+msgstr "בחר קטגוריה..."
 
-#: includes/class-github-updater.php
-msgid "No release notes available."
-msgstr "No release notes available."
+#: includes/class-visibility-admin.php:106
+msgid "Condition type"
+msgstr "סוג תנאי"
 
-#: includes/class-github-updater.php
-msgid ""
-"Control widget visibility based on pages, posts, categories with full "
-"descendant support."
-msgstr ""
-"Control widget visibility based on pages, posts, categories with full "
-"descendant support."
+#: includes/class-visibility-admin.php:107
+msgid "currently unavailable"
+msgstr "אינו זמין כרגע"
 
-#: includes/class-github-updater.php
-msgid "Could not prepare the GitHub update package for installation."
-msgstr "Could not prepare the GitHub update package for installation."
+#: includes/class-visibility-admin.php:108
+msgid "Select a value for every condition or remove the empty ones."
+msgstr "בחר ערך לכל תנאי או הסר את התנאים הריקים."
+
+#: includes/class-visibility-admin.php:109
+msgid "The maximum number of conditions has been reached."
+msgstr "הגעת למספר המקסימלי של תנאים."
+
+#: includes/class-visibility-admin.php:110
+msgid "Logged-out visitors have no role, so they never match this condition."
+msgstr "למבקרים שאינם מחוברים אין תפקיד, ולכן הם לעולם אינם תואמים לתנאי זה."
+
+#: includes/class-visibility-admin.php:447
+msgid "The visibility conditions were incomplete or over the limit. The previous conditions were kept."
+msgstr "תנאי הנראות היו חסרים או חרגו מהמגבלה. התנאים הקודמים נשמרו."
+
+#: includes/class-visibility-admin.php:450
+msgid "Visibility conditions that were incomplete or over the limit were not saved."
+msgstr "תנאי נראות שהיו חסרים או חרגו מהמגבלה לא נשמרו."

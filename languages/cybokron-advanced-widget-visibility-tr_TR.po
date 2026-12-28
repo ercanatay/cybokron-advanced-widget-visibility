@@ -3,11 +3,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Cybokron Advanced Widget Visibility 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/ercanatay/widget-visibility-"
-"descendants/issues\n"
-"POT-Creation-Date: 2026-02-09 00:00:00+00:00\n"
-"PO-Revision-Date: 2025-01-27 00:00:00+00:00\n"
+"Project-Id-Version: Cybokron Advanced Widget Visibility 1.9.2\n"
+"Report-Msgid-Bugs-To: https://github.com/ercanatay/cybokron-advanced-widget-visibility/issues\n"
+"POT-Creation-Date: 2026-12-28T11:45:42+00:00\n"
+"PO-Revision-Date: 2026-12-28 12:00+0000\n"
 "Last-Translator: Ercan ATAY\n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -16,182 +15,237 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: includes/class-visibility-admin.php
+#. Plugin Name of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "Cybokron Advanced Widget Visibility"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "https://cybokron.com"
+msgstr ""
+
+#. Description of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "Control widget visibility based on pages, posts, categories with full descendant (grandchildren) support. A Jetpack-free alternative that includes ALL levels of nested pages."
+msgstr "Sayfalar, yazılar ve kategorilere göre widget görünürlüğünü kontrol edin; tüm alt düzey (torun) sayfaları destekler. Jetpack gerektirmeyen bir alternatif; iç içe geçmiş sayfaların TÜM düzeylerini içerir."
+
+#. Author of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "Ercan ATAY"
+msgstr ""
+
+#: includes/class-admin-page.php:40 includes/class-admin-page.php:41
+msgid "Widget Visibility"
+msgstr "Widget Görünürlüğü"
+
+#: includes/class-admin-page.php:62
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: includes/class-admin-page.php:69
+msgid "Global Bypass"
+msgstr "Genel Atlama"
+
+#: includes/class-admin-page.php:77
+msgid "Maximum Rules Per Widget"
+msgstr "Widget Başına Maksimum Kural"
+
+#: includes/class-admin-page.php:85
+msgid "Uninstall"
+msgstr "Kaldır"
+
+#: includes/class-admin-page.php:127
+msgid "Temporarily disable all visibility rules for administrators"
+msgstr "Yöneticiler için tüm görünürlük kurallarını geçici olarak devre dışı bırak"
+
+#: includes/class-admin-page.php:130
+msgid "Users who can manage widgets see every widget. Visitors are not affected. Useful for debugging."
+msgstr "Widget'ları yönetebilen kullanıcılar her widget'ı görür. Ziyaretçiler etkilenmez. Hata ayıklama için kullanışlıdır."
+
+#: includes/class-admin-page.php:151
+msgid "Maximum number of visibility rules allowed per widget."
+msgstr "Widget başına izin verilen maksimum görünürlük kuralı sayısı."
+
+#: includes/class-admin-page.php:168
+msgid "Delete visibility data when plugin is uninstalled"
+msgstr "Eklenti kaldırıldığında görünürlük verilerini sil"
+
+#: includes/class-admin-page.php:171
+msgid "Warning: This action cannot be undone."
+msgstr "Uyarı: Bu işlem geri alınamaz."
+
+#. translators: %s: version number
+#: includes/class-admin-page.php:195
+#, php-format
+msgid "Version %s"
+msgstr "Sürüm %s"
+
+#: includes/class-admin-page.php:207
+msgid "Quick Links"
+msgstr "Hızlı Bağlantılar"
+
+#: includes/class-admin-page.php:211
+msgid "Manage Widgets"
+msgstr "Widget'ları Yönet"
+
+#: includes/class-admin-page.php:216
+msgid "Support"
+msgstr "Destek"
+
+#: includes/class-visibility-admin.php:74 includes/class-visibility-admin.php:350
 msgid "Visibility"
 msgstr "Görünürlük"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:75
 msgid "Show"
 msgstr "Göster"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:76
 msgid "Hide"
 msgstr "Gizle"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:77
 msgid "if"
 msgstr "eğer"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:78
 msgid "is"
 msgstr "ise"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:79
 msgid "Page"
 msgstr "Sayfa"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:80
 msgid "Category"
 msgstr "Kategori"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:81
 msgid "Post Type"
 msgstr "Yazı Türü"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:82
 msgid "Taxonomy"
 msgstr "Taksonomi"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:83
 msgid "User Role"
 msgstr "Kullanıcı Rolü"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:84
 msgid "Front Page"
 msgstr "Ana Sayfa"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:85
 msgid "Blog"
 msgstr "Blog"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:86
 msgid "Archive"
 msgstr "Arşiv"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:87
 msgid "Search"
 msgstr "Arama"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:88
 msgid "404"
 msgstr "404"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:89
 msgid "Single Post"
 msgstr "Tekil Yazı"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:90
 msgid "Logged In"
 msgstr "Giriş Yapmış"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:91
 msgid "Logged Out"
 msgstr "Giriş Yapmamış"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:92
 msgid "Select a post type..."
 msgstr "Bir yazı türü seçin..."
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:93
 msgid "Select a taxonomy..."
 msgstr "Bir taksonomi seçin..."
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:94
 msgid "Select a term..."
 msgstr "Bir terim seçin..."
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:95
 msgid "Select one or more roles..."
 msgstr "Bir veya daha fazla rol seçin..."
 
-#: includes/class-visibility-admin.php
-msgid "Include children"
-msgstr "Alt sayfaları dahil et"
-
-#: includes/class-visibility-admin.php
-msgid "Include all descendants"
-msgstr "Tüm alt sayfaları dahil et"
-
-#: includes/class-visibility-admin.php
-msgid "Match all conditions"
-msgstr "Tüm koşulları eşleştir"
-
-#: includes/class-visibility-admin.php
-msgid "Add condition"
-msgstr "Koşul ekle"
-
-#: includes/class-visibility-admin.php
-msgid "Remove"
-msgstr "Kaldır"
-
-#: includes/class-visibility-admin.php
-msgid "Done"
-msgstr "Tamam"
-
-#: includes/class-visibility-admin.php
-msgid "Delete"
-msgstr "Sil"
-
-#: includes/class-visibility-admin.php
-msgid "Select a page..."
-msgstr "Sayfa seçin..."
-
-#: includes/class-visibility-admin.php
-msgid "Select a category..."
-msgstr "Kategori seçin..."
-
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:96 includes/class-visibility-admin.php:353
 msgid "Configured"
 msgstr "Yapılandırıldı"
 
-#: includes/class-updater-settings.php
-msgid "Widget Visibility Updates"
-msgstr "Widget Görünürlük Güncellemeleri"
+#: includes/class-visibility-admin.php:97
+msgid "Include children"
+msgstr "Alt sayfaları dahil et"
 
-#: includes/class-updater-settings.php
-msgid "Update Settings"
-msgstr "Güncelleme Ayarları"
+#: includes/class-visibility-admin.php:98
+msgid "Include all descendants"
+msgstr "Tüm alt sayfaları dahil et"
 
-#: includes/class-updater-settings.php
-msgid "Installed version: %s"
-msgstr "Kurulu sürüm: %s"
+#: includes/class-visibility-admin.php:99
+msgid "Match all conditions"
+msgstr "Tüm koşulları eşleştir"
 
-#: includes/class-updater-settings.php
-msgid "Enable GitHub updates"
-msgstr "GitHub güncellemelerini etkinleştir"
+#: includes/class-visibility-admin.php:100
+msgid "Add condition"
+msgstr "Koşul ekle"
 
-#: includes/class-updater-settings.php
-msgid "Check GitHub releases and deliver updates through WordPress updater."
-msgstr "GitHub sürümlerini kontrol et ve güncellemeleri WordPress güncelleyicisi üzerinden sun."
+#: includes/class-visibility-admin.php:101
+msgid "Remove"
+msgstr "Kaldır"
 
-#: includes/class-updater-settings.php
-msgid "Update channel"
-msgstr "Güncelleme kanalı"
+#: includes/class-visibility-admin.php:102
+msgid "Done"
+msgstr "Tamam"
 
-#: includes/class-updater-settings.php
-msgid "Stable (recommended)"
-msgstr "Kararlı (önerilen)"
+#: includes/class-visibility-admin.php:103
+msgid "Delete"
+msgstr "Sil"
 
-#: includes/class-updater-settings.php
-msgid "Beta (includes prereleases)"
-msgstr "Beta (ön sürümler dahil)"
+#: includes/class-visibility-admin.php:104
+msgid "Select a page..."
+msgstr "Sayfa seçin..."
 
-#: includes/class-updater-settings.php
-msgid "Choose which GitHub releases are eligible for updates."
-msgstr "Güncelleme için uygun GitHub sürümlerini seçin."
+#: includes/class-visibility-admin.php:105
+msgid "Select a category..."
+msgstr "Kategori seçin..."
 
-#: includes/class-github-updater.php
-msgid "No release notes available."
-msgstr "Yayın notu yok."
+#: includes/class-visibility-admin.php:106
+msgid "Condition type"
+msgstr "Koşul türü"
 
-#: includes/class-github-updater.php
-msgid ""
-"Control widget visibility based on pages, posts, categories with full "
-"descendant support."
-msgstr ""
-"Bileşen görünürlüğünü sayfa, yazı ve kategorilere göre tüm alt düzey "
-"desteğiyle kontrol edin."
+#: includes/class-visibility-admin.php:107
+msgid "currently unavailable"
+msgstr "şu anda kullanılamıyor"
 
-#: includes/class-github-updater.php
-msgid "Could not prepare the GitHub update package for installation."
-msgstr "GitHub güncelleme paketi kurulum için hazırlanamadı."
+#: includes/class-visibility-admin.php:108
+msgid "Select a value for every condition or remove the empty ones."
+msgstr "Her koşul için bir değer seçin veya boş olanları kaldırın."
+
+#: includes/class-visibility-admin.php:109
+msgid "The maximum number of conditions has been reached."
+msgstr "Maksimum koşul sayısına ulaşıldı."
+
+#: includes/class-visibility-admin.php:110
+msgid "Logged-out visitors have no role, so they never match this condition."
+msgstr "Giriş yapmamış ziyaretçilerin bir rolü olmadığından bu koşulla hiçbir zaman eşleşmezler."
+
+#: includes/class-visibility-admin.php:447
+msgid "The visibility conditions were incomplete or over the limit. The previous conditions were kept."
+msgstr "Görünürlük koşulları eksikti veya sınırı aşıyordu. Önceki koşullar korundu."
+
+#: includes/class-visibility-admin.php:450
+msgid "Visibility conditions that were incomplete or over the limit were not saved."
+msgstr "Eksik veya sınırı aşan görünürlük koşulları kaydedilmedi."

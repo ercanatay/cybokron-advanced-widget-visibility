@@ -1,262 +1,253 @@
-# Copyright (C) 2025 Ercan ATAY
+# Copyright (C) 2026 Ercan ATAY
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Cybokron Advanced Widget Visibility 1.8.0\n"
+"Project-Id-Version: Cybokron Advanced Widget Visibility 1.9.2\n"
 "Report-Msgid-Bugs-To: https://github.com/ercanatay/cybokron-advanced-widget-visibility/issues\n"
-"POT-Creation-Date: 2026-02-18 00:00:00+00:00\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2026-02-18 00:00:00+00:00\n"
-"Last-Translator: Ercan ATAY\n"
-"Language-Team: Ercan ATAY\n"
+"POT-Creation-Date: 2026-12-28T11:45:42+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: cybokron-advanced-widget-visibility\n"
 
-#: includes/class-visibility-admin.php
-msgid "Visibility"
+#. Plugin Name of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "Cybokron Advanced Widget Visibility"
 msgstr ""
 
-#: includes/class-visibility-admin.php
-msgid "Show"
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "https://cybokron.com"
 msgstr ""
 
-#: includes/class-visibility-admin.php
-msgid "Hide"
+#. Description of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "Control widget visibility based on pages, posts, categories with full descendant (grandchildren) support. A Jetpack-free alternative that includes ALL levels of nested pages."
 msgstr ""
 
-#: includes/class-visibility-admin.php
-msgid "if"
+#. Author of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "Ercan ATAY"
 msgstr ""
 
-#: includes/class-visibility-admin.php
-msgid "is"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Page"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Category"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Post Type"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Taxonomy"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "User Role"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Front Page"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Blog"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Archive"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Search"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "404"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Single Post"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Logged In"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Logged Out"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Select a post type..."
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Select a taxonomy..."
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Select a term..."
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Select one or more roles..."
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Include children"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Include all descendants"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Match all conditions"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Add condition"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Remove"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Done"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Delete"
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Select a page..."
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Select a category..."
-msgstr ""
-
-#: includes/class-visibility-admin.php
-msgid "Configured"
-msgstr ""
-
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:40
+#: includes/class-admin-page.php:41
 msgid "Widget Visibility"
 msgstr ""
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:62
 msgid "Settings"
 msgstr ""
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:69
 msgid "Global Bypass"
 msgstr ""
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:77
 msgid "Maximum Rules Per Widget"
 msgstr ""
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:85
 msgid "Uninstall"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Temporarily disable all visibility rules"
+#: includes/class-admin-page.php:127
+msgid "Temporarily disable all visibility rules for administrators"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "All rules are ignored and widgets are shown everywhere. Useful for debugging."
+#: includes/class-admin-page.php:130
+msgid "Users who can manage widgets see every widget. Visitors are not affected. Useful for debugging."
 msgstr ""
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:151
 msgid "Maximum number of visibility rules allowed per widget."
 msgstr ""
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:168
 msgid "Delete visibility data when plugin is uninstalled"
 msgstr ""
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:171
 msgid "Warning: This action cannot be undone."
 msgstr ""
 
-#: includes/class-admin-page.php
+#. translators: %s: version number
+#: includes/class-admin-page.php:195
 #, php-format
 msgid "Version %s"
 msgstr ""
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:207
 msgid "Quick Links"
 msgstr ""
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:211
 msgid "Manage Widgets"
 msgstr ""
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:216
 msgid "Support"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Widget Visibility"
+#: includes/class-visibility-admin.php:74
+#: includes/class-visibility-admin.php:350
+msgid "Visibility"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Cybokron Advanced Widget Visibility"
+#: includes/class-visibility-admin.php:75
+msgid "Show"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Version %s"
+#: includes/class-visibility-admin.php:76
+msgid "Hide"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Getting Started"
+#: includes/class-visibility-admin.php:77
+msgid "if"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Go to %s"
+#: includes/class-visibility-admin.php:78
+msgid "is"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Appearance &rarr; Widgets"
+#: includes/class-visibility-admin.php:79
+msgid "Page"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Edit any widget and click the \"Visibility\" button"
+#: includes/class-visibility-admin.php:80
+msgid "Category"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Choose Show or Hide, select conditions, and save"
+#: includes/class-visibility-admin.php:81
+msgid "Post Type"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Features"
+#: includes/class-visibility-admin.php:82
+msgid "Taxonomy"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Page visibility with full descendant support"
+#: includes/class-visibility-admin.php:83
+msgid "User Role"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Category visibility with hierarchy support"
+#: includes/class-visibility-admin.php:84
+msgid "Front Page"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Hierarchical custom taxonomy visibility"
+#: includes/class-visibility-admin.php:85
+msgid "Blog"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Post type, special pages, and user state conditions"
+#: includes/class-visibility-admin.php:86
+msgid "Archive"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Multiple conditions with AND/OR logic"
+#: includes/class-visibility-admin.php:87
+msgid "Search"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "User role targeting"
+#: includes/class-visibility-admin.php:88
+msgid "404"
 msgstr ""
 
-#: includes/class-admin-page.php
-msgid "Go to Widgets"
+#: includes/class-visibility-admin.php:89
+msgid "Single Post"
+msgstr ""
+
+#: includes/class-visibility-admin.php:90
+msgid "Logged In"
+msgstr ""
+
+#: includes/class-visibility-admin.php:91
+msgid "Logged Out"
+msgstr ""
+
+#: includes/class-visibility-admin.php:92
+msgid "Select a post type..."
+msgstr ""
+
+#: includes/class-visibility-admin.php:93
+msgid "Select a taxonomy..."
+msgstr ""
+
+#: includes/class-visibility-admin.php:94
+msgid "Select a term..."
+msgstr ""
+
+#: includes/class-visibility-admin.php:95
+msgid "Select one or more roles..."
+msgstr ""
+
+#: includes/class-visibility-admin.php:96
+#: includes/class-visibility-admin.php:353
+msgid "Configured"
+msgstr ""
+
+#: includes/class-visibility-admin.php:97
+msgid "Include children"
+msgstr ""
+
+#: includes/class-visibility-admin.php:98
+msgid "Include all descendants"
+msgstr ""
+
+#: includes/class-visibility-admin.php:99
+msgid "Match all conditions"
+msgstr ""
+
+#: includes/class-visibility-admin.php:100
+msgid "Add condition"
+msgstr ""
+
+#: includes/class-visibility-admin.php:101
+msgid "Remove"
+msgstr ""
+
+#: includes/class-visibility-admin.php:102
+msgid "Done"
+msgstr ""
+
+#: includes/class-visibility-admin.php:103
+msgid "Delete"
+msgstr ""
+
+#: includes/class-visibility-admin.php:104
+msgid "Select a page..."
+msgstr ""
+
+#: includes/class-visibility-admin.php:105
+msgid "Select a category..."
+msgstr ""
+
+#: includes/class-visibility-admin.php:106
+msgid "Condition type"
+msgstr ""
+
+#: includes/class-visibility-admin.php:107
+msgid "currently unavailable"
+msgstr ""
+
+#: includes/class-visibility-admin.php:108
+msgid "Select a value for every condition or remove the empty ones."
+msgstr ""
+
+#: includes/class-visibility-admin.php:109
+msgid "The maximum number of conditions has been reached."
+msgstr ""
+
+#: includes/class-visibility-admin.php:110
+msgid "Logged-out visitors have no role, so they never match this condition."
+msgstr ""
+
+#: includes/class-visibility-admin.php:447
+msgid "The visibility conditions were incomplete or over the limit. The previous conditions were kept."
+msgstr ""
+
+#: includes/class-visibility-admin.php:450
+msgid "Visibility conditions that were incomplete or over the limit were not saved."
 msgstr ""
