@@ -1,191 +1,246 @@
 # Russian translation for Cybokron Advanced Widget Visibility
 msgid ""
 msgstr ""
-"Project-Id-Version: Cybokron Advanced Widget Visibility 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/ercanatay/widget-visibility-"
-"descendants/issues\n"
-"POT-Creation-Date: 2026-02-09 00:00:00+00:00\n"
+"Project-Id-Version: Cybokron Advanced Widget Visibility 1.9.2\n"
+"Report-Msgid-Bugs-To: https://github.com/ercanatay/cybokron-advanced-widget-visibility/issues\n"
+"POT-Creation-Date: 2026-12-28T11:45:42+00:00\n"
+"PO-Revision-Date: 2026-12-28 12:00+0000\n"
 "Language: ru_RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: includes/class-visibility-admin.php
+#. Plugin Name of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "Cybokron Advanced Widget Visibility"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "https://cybokron.com"
+msgstr ""
+
+#. Description of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "Control widget visibility based on pages, posts, categories with full descendant (grandchildren) support. A Jetpack-free alternative that includes ALL levels of nested pages."
+msgstr "Управление видимостью виджетов по страницам, записям и категориям с поддержкой всех вложенных уровней (включая внуков). Альтернатива без Jetpack, учитывающая ВСЕ уровни вложенных страниц."
+
+#. Author of the plugin
+#: cybokron-advanced-widget-visibility.php
+msgid "Ercan ATAY"
+msgstr ""
+
+#: includes/class-admin-page.php:40 includes/class-admin-page.php:41
+msgid "Widget Visibility"
+msgstr "Видимость виджетов"
+
+#: includes/class-admin-page.php:62
+msgid "Settings"
+msgstr "Настройки"
+
+#: includes/class-admin-page.php:69
+msgid "Global Bypass"
+msgstr "Глобальное отключение"
+
+#: includes/class-admin-page.php:77
+msgid "Maximum Rules Per Widget"
+msgstr "Максимум правил на виджет"
+
+#: includes/class-admin-page.php:85
+msgid "Uninstall"
+msgstr "Удаление"
+
+#: includes/class-admin-page.php:127
+msgid "Temporarily disable all visibility rules for administrators"
+msgstr "Временно отключить все правила видимости для администраторов"
+
+#: includes/class-admin-page.php:130
+msgid "Users who can manage widgets see every widget. Visitors are not affected. Useful for debugging."
+msgstr "Пользователи, которые могут управлять виджетами, видят все виджеты. На посетителей это не влияет. Полезно для отладки."
+
+#: includes/class-admin-page.php:151
+msgid "Maximum number of visibility rules allowed per widget."
+msgstr "Максимальное количество правил видимости, разрешённое для одного виджета."
+
+#: includes/class-admin-page.php:168
+msgid "Delete visibility data when plugin is uninstalled"
+msgstr "Удалять данные о видимости при удалении плагина"
+
+#: includes/class-admin-page.php:171
+msgid "Warning: This action cannot be undone."
+msgstr "Внимание: это действие нельзя отменить."
+
+#. translators: %s: version number
+#: includes/class-admin-page.php:195
+#, php-format
+msgid "Version %s"
+msgstr "Версия %s"
+
+#: includes/class-admin-page.php:207
+msgid "Quick Links"
+msgstr "Быстрые ссылки"
+
+#: includes/class-admin-page.php:211
+msgid "Manage Widgets"
+msgstr "Управление виджетами"
+
+#: includes/class-admin-page.php:216
+msgid "Support"
+msgstr "Поддержка"
+
+#: includes/class-visibility-admin.php:74 includes/class-visibility-admin.php:350
 msgid "Visibility"
 msgstr "Видимость"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:75
 msgid "Show"
 msgstr "Показать"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:76
 msgid "Hide"
 msgstr "Скрыть"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:77
 msgid "if"
 msgstr "если"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:78
 msgid "is"
 msgstr "это"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:79
 msgid "Page"
 msgstr "Страница"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:80
 msgid "Category"
 msgstr "Категория"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:81
 msgid "Post Type"
 msgstr "Тип записи"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:82
 msgid "Taxonomy"
 msgstr "Таксономия"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:83
 msgid "User Role"
-msgstr "User Role"
+msgstr "Роль пользователя"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:84
 msgid "Front Page"
-msgstr "Front Page"
+msgstr "Главная страница"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:85
 msgid "Blog"
-msgstr "Blog"
+msgstr "Блог"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:86
 msgid "Archive"
-msgstr "Archive"
+msgstr "Архив"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:87
 msgid "Search"
-msgstr "Search"
+msgstr "Поиск"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:88
 msgid "404"
 msgstr "404"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:89
 msgid "Single Post"
-msgstr "Single Post"
+msgstr "Отдельная запись"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:90
 msgid "Logged In"
-msgstr "Logged In"
+msgstr "Вошедший пользователь"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:91
 msgid "Logged Out"
-msgstr "Logged Out"
+msgstr "Гость"
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:92
 msgid "Select a post type..."
-msgstr "Select a post type..."
+msgstr "Выберите тип записи..."
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:93
 msgid "Select a taxonomy..."
-msgstr "Select a taxonomy..."
+msgstr "Выберите таксономию..."
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:94
 msgid "Select a term..."
-msgstr "Select a term..."
+msgstr "Выберите термин..."
 
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:95
 msgid "Select one or more roles..."
-msgstr "Select one or more roles..."
+msgstr "Выберите одну или несколько ролей..."
 
-#: includes/class-visibility-admin.php
-msgid "Include children"
-msgstr "Включить дочерние"
-
-#: includes/class-visibility-admin.php
-msgid "Include all descendants"
-msgstr "Включить всех потомков"
-
-#: includes/class-visibility-admin.php
-msgid "Match all conditions"
-msgstr "Соответствовать всем условиям"
-
-#: includes/class-visibility-admin.php
-msgid "Add condition"
-msgstr "Добавить условие"
-
-#: includes/class-visibility-admin.php
-msgid "Remove"
-msgstr "Удалить"
-
-#: includes/class-visibility-admin.php
-msgid "Done"
-msgstr "Готово"
-
-#: includes/class-visibility-admin.php
-msgid "Delete"
-msgstr "Удалить"
-
-#: includes/class-visibility-admin.php
-msgid "Select a page..."
-msgstr "Выберите страницу..."
-
-#: includes/class-visibility-admin.php
-msgid "Select a category..."
-msgstr "Выберите категорию..."
-
-#: includes/class-visibility-admin.php
+#: includes/class-visibility-admin.php:96 includes/class-visibility-admin.php:353
 msgid "Configured"
 msgstr "Настроено"
 
-#: includes/class-updater-settings.php
-msgid "Widget Visibility Updates"
-msgstr "Widget Visibility Updates"
+#: includes/class-visibility-admin.php:97
+msgid "Include children"
+msgstr "Включить дочерние"
 
-#: includes/class-updater-settings.php
-msgid "Update Settings"
-msgstr "Update Settings"
+#: includes/class-visibility-admin.php:98
+msgid "Include all descendants"
+msgstr "Включить всех потомков"
 
-#: includes/class-updater-settings.php
-msgid "Installed version: %s"
-msgstr "Installed version: %s"
+#: includes/class-visibility-admin.php:99
+msgid "Match all conditions"
+msgstr "Соответствовать всем условиям"
 
-#: includes/class-updater-settings.php
-msgid "Enable GitHub updates"
-msgstr "Enable GitHub updates"
+#: includes/class-visibility-admin.php:100
+msgid "Add condition"
+msgstr "Добавить условие"
 
-#: includes/class-updater-settings.php
-msgid "Check GitHub releases and deliver updates through WordPress updater."
-msgstr "Check GitHub releases and deliver updates through WordPress updater."
+#: includes/class-visibility-admin.php:101
+msgid "Remove"
+msgstr "Удалить"
 
-#: includes/class-updater-settings.php
-msgid "Update channel"
-msgstr "Update channel"
+#: includes/class-visibility-admin.php:102
+msgid "Done"
+msgstr "Готово"
 
-#: includes/class-updater-settings.php
-msgid "Stable (recommended)"
-msgstr "Stable (recommended)"
+#: includes/class-visibility-admin.php:103
+msgid "Delete"
+msgstr "Удалить"
 
-#: includes/class-updater-settings.php
-msgid "Beta (includes prereleases)"
-msgstr "Beta (includes prereleases)"
+#: includes/class-visibility-admin.php:104
+msgid "Select a page..."
+msgstr "Выберите страницу..."
 
-#: includes/class-updater-settings.php
-msgid "Choose which GitHub releases are eligible for updates."
-msgstr "Choose which GitHub releases are eligible for updates."
+#: includes/class-visibility-admin.php:105
+msgid "Select a category..."
+msgstr "Выберите категорию..."
 
-#: includes/class-github-updater.php
-msgid "No release notes available."
-msgstr "No release notes available."
+#: includes/class-visibility-admin.php:106
+msgid "Condition type"
+msgstr "Тип условия"
 
-#: includes/class-github-updater.php
-msgid ""
-"Control widget visibility based on pages, posts, categories with full "
-"descendant support."
-msgstr ""
-"Control widget visibility based on pages, posts, categories with full "
-"descendant support."
+#: includes/class-visibility-admin.php:107
+msgid "currently unavailable"
+msgstr "сейчас недоступно"
 
-#: includes/class-github-updater.php
-msgid "Could not prepare the GitHub update package for installation."
-msgstr "Could not prepare the GitHub update package for installation."
+#: includes/class-visibility-admin.php:108
+msgid "Select a value for every condition or remove the empty ones."
+msgstr "Выберите значение для каждого условия или удалите пустые."
+
+#: includes/class-visibility-admin.php:109
+msgid "The maximum number of conditions has been reached."
+msgstr "Достигнуто максимальное количество условий."
+
+#: includes/class-visibility-admin.php:110
+msgid "Logged-out visitors have no role, so they never match this condition."
+msgstr "У посетителей, не вошедших в систему, нет роли, поэтому это условие для них никогда не выполняется."
+
+#: includes/class-visibility-admin.php:447
+msgid "The visibility conditions were incomplete or over the limit. The previous conditions were kept."
+msgstr "Условия видимости были неполными или превышали лимит. Предыдущие условия сохранены."
+
+#: includes/class-visibility-admin.php:450
+msgid "Visibility conditions that were incomplete or over the limit were not saved."
+msgstr "Условия видимости, которые были неполными или превышали лимит, не сохранены."

@@ -2,8 +2,8 @@
 Contributors: cybokron
 Tags: widget, visibility, descendants, grandchildren, pages
 Requires at least: 5.2
-Tested up to: 6.9
-Stable tag: 1.9.1
+Tested up to: 7.2
+Stable tag: 1.9.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -54,7 +54,23 @@ No. The visibility checks are very lightweight and only run when widgets are bei
 
 = Can I use this with block-based widgets? =
 
-This plugin works with classic widgets. For block-based widget areas, the visibility controls appear in the widget settings.
+Classic widgets are supported, also inside the Legacy Widget block. Native blocks such as Paragraph, Image or Group have no visibility controls.
+
+= Are visibility rules an access control? =
+
+No. They only decide whether a widget is displayed. Do not put confidential information in a widget.
+
+= What happens when a role, page or taxonomy in a rule no longer exists? =
+
+The rule is kept and marked as "currently unavailable". A widget that is shown only for that target stays hidden. If the plugin that registers a role or taxonomy is inactive, the widget is also hidden for users and posts that may still belong to it.
+
+= Does this work with page caching? =
+
+Rules based on login state or user role need a cache that is bypassed or separated for logged-in users. Otherwise a cached page can show a widget to the wrong audience.
+
+= Do page rules apply to WPML translations? =
+
+A page rule matches only the selected page. Add a condition for each translation.
 
 = What is the difference between "Include children" and "Include all descendants"? =
 
@@ -67,6 +83,23 @@ This plugin works with classic widgets. For block-based widget areas, the visibi
 3. Page hierarchy with descendant matching
 
 == Changelog ==
+
+= 1.9.2 =
+* Security: A visibility rule is no longer deleted when its role, taxonomy, page or term cannot be found while saving. The rule is kept and shown as "currently unavailable".
+* Security: If a rule cannot be checked because the plugin that registers the role or taxonomy is inactive, the widget is hidden instead of shown.
+* Security: Rules are kept when a save request has no visibility field, contains invalid data, has incomplete conditions or exceeds the rule limit. Only an explicit "Delete" clears them.
+* Security: Widget settings are removed from REST responses for users who cannot manage widgets.
+* Changed: Global Bypass now applies only to users who can manage widgets. Visitors always see the rules applied.
+* Changed: The settings page now requires the `manage_options` capability, which saving already required.
+* Fix: Rules saved by version 1.7.0 or older are carried over. Hidden widgets that became visible after 1.8.0 are hidden again, so please review your widgets.
+* Fix: Page rules now match the posts page and the WooCommerce shop page.
+* Fix: Hidden widgets are removed from sidebar lists on the frontend. This fixes the YOOtheme split navbar, and sidebars with only hidden widgets count as empty.
+* Fix: Uninstall cleanup covers all sites of a network, inactive widgets and data from old versions.
+* Fix: Names such as "R&D" are displayed correctly in the lists.
+* Performance: No extra query per taxonomy term on the widgets screen, and a much smaller plugin icon.
+* Accessibility: Labels for all selects, panel state for screen readers, focus handling and validation messages.
+* i18n: Bundled translations load on WordPress versions before 6.8. Missing and untranslated strings were added for all languages.
+* Compatibility: Tested up to WordPress 7.2.
 
 = 1.9.1 =
 * Changed: Plugin and author website links now point to https://cybokron.com. No functional changes.
@@ -173,6 +206,9 @@ This plugin works with classic widgets. For block-based widget areas, the visibi
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.9.2 =
+Security release: visibility rules are no longer lost while saving. Review your widgets if you upgraded from 1.7.0 or older.
 
 = 1.9.1 =
 Maintenance release: website links updated, no functional changes.

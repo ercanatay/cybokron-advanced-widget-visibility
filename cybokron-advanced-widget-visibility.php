@@ -11,7 +11,7 @@
  * Plugin Name:       Cybokron Advanced Widget Visibility
  * Plugin URI:        https://cybokron.com
  * Description:       Control widget visibility based on pages, posts, categories with full descendant (grandchildren) support. A Jetpack-free alternative that includes ALL levels of nested pages.
- * Version:           1.9.1
+ * Version:           1.9.2
  * Requires at least: 5.2
  * Requires PHP:      7.4
  * Author:            Ercan ATAY
@@ -28,7 +28,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Plugin constants
-define('CYBAWV_VERSION', '1.9.1');
+define('CYBAWV_VERSION', '1.9.2');
 define('CYBAWV_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('CYBAWV_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('CYBAWV_PLUGIN_BASENAME', plugin_basename(__FILE__));
@@ -76,6 +76,7 @@ final class Cybawv_Plugin {
      * @since 1.0.0
      */
     private function load_dependencies() {
+        require_once CYBAWV_PLUGIN_DIR . 'includes/class-widget-data.php';
         require_once CYBAWV_PLUGIN_DIR . 'includes/class-visibility-admin.php';
         require_once CYBAWV_PLUGIN_DIR . 'includes/class-visibility-frontend.php';
         require_once CYBAWV_PLUGIN_DIR . 'includes/class-admin-page.php';
@@ -87,6 +88,11 @@ final class Cybawv_Plugin {
      * @since 1.0.0
      */
     private function init_hooks() {
+        // Carry over rules saved by 1.7.0 and older before any widget is displayed.
+        Cybawv_Widget_Data::maybe_migrate();
+
+        add_action('init', [$this, 'load_bundled_translations']);
+
         // Initialize data handling hooks (must also run for REST widget updates).
         new Cybawv_Visibility_Admin();
 
@@ -96,6 +102,19 @@ final class Cybawv_Plugin {
         // Initialize admin settings page
         if (is_admin()) {
             new Cybawv_Admin_Page();
+        }
+    }
+
+    /**
+     * Load the bundled translations on WordPress versions that ignore the Domain Path header.
+     *
+     * WordPress 6.8 and newer load them automatically.
+     *
+     * @since 1.9.2
+     */
+    public function load_bundled_translations() {
+        if (version_compare($GLOBALS['wp_version'], '6.8', '<')) {
+            load_plugin_textdomain('cybokron-advanced-widget-visibility', false, dirname(CYBAWV_PLUGIN_BASENAME) . '/languages'); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Needed before WordPress 6.8.
         }
     }
 }

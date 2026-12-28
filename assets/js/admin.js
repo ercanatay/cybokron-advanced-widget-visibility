@@ -49,12 +49,21 @@
         $button.on('click', function(e) {
             e.preventDefault();
             if ($panel.is(':visible')) {
-                $panel.slideUp(200);
+                closePanel($button, $panel);
             } else {
                 renderPanel($content, $dataInput);
+                $button.attr('aria-expanded', 'true');
                 $panel.slideDown(200);
             }
         });
+    }
+
+    /**
+     * Close the panel and update the toggle button state
+     */
+    function closePanel($button, $panel) {
+        $button.attr('aria-expanded', 'false');
+        $panel.slideUp(200);
     }
 
     /**
@@ -66,7 +75,7 @@
 
         // Action row (Show/Hide)
         html += '<div class="cybawv-action-row">';
-        html += '<select class="cybawv-action-select">';
+        html += '<select class="cybawv-action-select" aria-label="' + escapeHtml(cybawvData.i18n.visibility) + '">';
         html += '<option value="show"' + (data.action === 'show' ? ' selected' : '') + '>' + escapeHtml(cybawvData.i18n.show) + '</option>';
         html += '<option value="hide"' + (data.action === 'hide' ? ' selected' : '') + '>' + escapeHtml(cybawvData.i18n.hide) + '</option>';
         html += '</select>';
@@ -84,6 +93,9 @@
 
         // Add condition button
         html += '<button type="button" class="cybawv-add-rule">' + escapeHtml(cybawvData.i18n.addCondition) + '</button>';
+
+        // Validation and limit messages
+        html += '<p class="cybawv-visibility-message" role="alert" hidden></p>';
 
         // Match all checkbox
         html += '<div class="cybawv-match-all">';
@@ -104,6 +116,7 @@
 
         // Bind events
         bindPanelEvents($content, $dataInput);
+        updateRuleLimit($content);
     }
 
     /**
@@ -121,7 +134,7 @@
         html += '<button type="button" class="cybawv-rule-remove" aria-label="' + escapeHtml(cybawvData.i18n.remove) + '" title="' + escapeHtml(cybawvData.i18n.remove) + '">&times;</button>';
 
         // Type select
-        html += '<select class="cybawv-rule-type">';
+        html += '<select class="cybawv-rule-type" aria-label="' + escapeHtml(cybawvData.i18n.conditionType) + '">';
         html += '<option value="page"' + (normalizedRule.type === 'page' ? ' selected' : '') + '>' + escapeHtml(cybawvData.i18n.page) + '</option>';
         html += '<option value="category"' + (normalizedRule.type === 'category' ? ' selected' : '') + '>' + escapeHtml(cybawvData.i18n.category) + '</option>';
         html += '<option value="post_type"' + (normalizedRule.type === 'post_type' ? ' selected' : '') + '>' + escapeHtml(cybawvData.i18n.postType) + '</option>';
@@ -135,6 +148,9 @@
         html += '<option value="single"' + (normalizedRule.type === 'single' ? ' selected' : '') + '>' + escapeHtml(cybawvData.i18n.single) + '</option>';
         html += '<option value="logged_in"' + (normalizedRule.type === 'logged_in' ? ' selected' : '') + '>' + escapeHtml(cybawvData.i18n.loggedIn) + '</option>';
         html += '<option value="logged_out"' + (normalizedRule.type === 'logged_out' ? ' selected' : '') + '>' + escapeHtml(cybawvData.i18n.loggedOut) + '</option>';
+        if (!isKnownRuleType(normalizedRule.type)) {
+            html += renderUnavailableOption(normalizedRule.type);
+        }
         html += '</select>';
 
         // Label
@@ -164,17 +180,17 @@
         switch (rule.type) {
             case 'page':
                 items = Array.isArray(cybawvData.pages) ? cybawvData.pages : [];
-                placeholder = escapeHtml(cybawvData.i18n.selectPage);
+                placeholder = cybawvData.i18n.selectPage;
                 return renderSingleValueSelect(items, placeholder, rule.value);
 
             case 'category':
                 items = Array.isArray(cybawvData.categories) ? cybawvData.categories : [];
-                placeholder = escapeHtml(cybawvData.i18n.selectCategory);
+                placeholder = cybawvData.i18n.selectCategory;
                 return renderSingleValueSelect(items, placeholder, rule.value);
 
             case 'post_type':
                 items = Array.isArray(cybawvData.postTypes) ? cybawvData.postTypes : [];
-                placeholder = escapeHtml(cybawvData.i18n.selectPostType);
+                placeholder = cybawvData.i18n.selectPostType;
                 return renderSingleValueSelect(items, placeholder, rule.value);
 
             case 'taxonomy':
@@ -192,19 +208,52 @@
      * Render single-select value control
      */
     function renderSingleValueSelect(items, placeholder, selectedValue) {
-        var html = '<select class="cybawv-rule-value">';
-        html += '<option value="">' + placeholder + '</option>';
+        return renderSelect('cybawv-rule-value', items, placeholder, selectedValue);
+    }
+
+    /**
+     * Render a select that never loses a stored value.
+     *
+     * A value missing from the list (inactive plugin, unpublished page, page in
+     * another language) gets its own option. Otherwise the select would fall back
+     * to empty and the next change would overwrite the stored rule.
+     */
+    function renderSelect(className, items, placeholder, selectedValue) {
+        var selectedId = (selectedValue === null || typeof selectedValue === 'undefined') ? '' : String(selectedValue);
+        var html = '<select class="' + className + '" aria-label="' + escapeHtml(placeholder) + '">';
+        html += '<option value="">' + escapeHtml(placeholder) + '</option>';
+
+        if (selectedId !== '' && !hasItem(items, selectedId)) {
+            html += renderUnavailableOption(selectedId);
+        }
 
         items.forEach(function(item) {
-            var selected = (String(selectedValue) === String(item.id)) ? ' selected' : '';
-            var hasChildren = item.hasChildren ? '1' : '0';
-            html += '<option value="' + escapeHtml(item.id) + '"' + selected + ' data-has-children="' + hasChildren + '">';
+            var selected = (selectedId === String(item.id)) ? ' selected' : '';
+            html += '<option value="' + escapeHtml(item.id) + '"' + selected + '>';
             html += escapeHtml(item.title);
             html += '</option>';
         });
 
         html += '</select>';
         return html;
+    }
+
+    /**
+     * Render a selected option for a stored value that is not in the list
+     */
+    function renderUnavailableOption(value) {
+        var label = (/^\d+$/.test(value) ? '#' : '') + value;
+        return '<option value="' + escapeHtml(value) + '" selected>' +
+            escapeHtml(label + ' (' + cybawvData.i18n.unavailable + ')') + '</option>';
+    }
+
+    /**
+     * Whether a list contains an item with the given ID
+     */
+    function hasItem(items, id) {
+        return items.some(function(item) {
+            return String(item.id) === String(id);
+        });
     }
 
     /**
@@ -216,16 +265,7 @@
         var selectedTerm = rule.value || '';
         var html = '<span class="cybawv-taxonomy-control">';
 
-        html += '<select class="cybawv-rule-taxonomy">';
-        html += '<option value="">' + escapeHtml(cybawvData.i18n.selectTaxonomy) + '</option>';
-        taxonomies.forEach(function(taxonomy) {
-            var selected = (selectedTaxonomy === taxonomy.id) ? ' selected' : '';
-            html += '<option value="' + escapeHtml(taxonomy.id) + '"' + selected + '>';
-            html += escapeHtml(taxonomy.title);
-            html += '</option>';
-        });
-        html += '</select>';
-
+        html += renderSelect('cybawv-rule-taxonomy', taxonomies, cybawvData.i18n.selectTaxonomy, selectedTaxonomy);
         html += renderTaxonomyTermSelect(selectedTaxonomy, selectedTerm);
         html += '</span>';
 
@@ -238,19 +278,7 @@
     function renderTaxonomyTermSelect(taxonomy, selectedTerm) {
         var termsMap = (cybawvData && cybawvData.taxonomyTerms) ? cybawvData.taxonomyTerms : {};
         var terms = (taxonomy && Array.isArray(termsMap[taxonomy])) ? termsMap[taxonomy] : [];
-        var html = '<select class="cybawv-rule-value">';
-        html += '<option value="">' + escapeHtml(cybawvData.i18n.selectTerm) + '</option>';
-
-        terms.forEach(function(term) {
-            var selected = (String(selectedTerm) === String(term.id)) ? ' selected' : '';
-            var hasChildren = term.hasChildren ? '1' : '0';
-            html += '<option value="' + escapeHtml(term.id) + '"' + selected + ' data-has-children="' + hasChildren + '">';
-            html += escapeHtml(term.title);
-            html += '</option>';
-        });
-
-        html += '</select>';
-        return html;
+        return renderSingleValueSelect(terms, cybawvData.i18n.selectTerm, selectedTerm);
     }
 
     /**
@@ -259,9 +287,10 @@
     function renderRoleValueControl(rule) {
         var roles = Array.isArray(cybawvData.roles) ? cybawvData.roles : [];
         var selectedRoles = Array.isArray(rule.values) ? rule.values.map(String) : [];
-        var html = '<select class="cybawv-rule-values" multiple="multiple" size="4">';
+        var html = '<span class="cybawv-role-control">';
+        html += '<select class="cybawv-rule-values" multiple="multiple" size="4" aria-label="' + escapeHtml(cybawvData.i18n.selectRoles) + '">';
 
-        if (roles.length === 0) {
+        if (roles.length === 0 && selectedRoles.length === 0) {
             html += '<option value="" disabled="disabled">' + escapeHtml(cybawvData.i18n.selectRoles) + '</option>';
         }
 
@@ -272,7 +301,15 @@
             html += '</option>';
         });
 
+        selectedRoles.forEach(function(role) {
+            if (role !== '' && !hasItem(roles, role)) {
+                html += renderUnavailableOption(role);
+            }
+        });
+
         html += '</select>';
+        html += '<span class="cybawv-rule-hint">' + escapeHtml(cybawvData.i18n.roleHint) + '</span>';
+        html += '</span>';
         return html;
     }
 
@@ -304,6 +341,7 @@
     function bindPanelEvents($content, $dataInput) {
         var $wrapper = $content.closest('.cybawv-visibility-wrapper');
         var $panel = $wrapper.find('.cybawv-visibility-panel');
+        var $button = $wrapper.find('.cybawv-visibility-button');
 
         // Action change
         $content.on('change.cybawv', '.cybawv-action-select', function() {
@@ -377,14 +415,19 @@
         $content.on('click.cybawv', '.cybawv-add-rule', function() {
             var $rules = $content.find('.cybawv-rules');
             var index = $rules.find('.cybawv-rule').length;
+            if (index >= getMaxRules()) {
+                return;
+            }
             $rules.append(renderRule(getDefaultRule('page'), index));
             updateData($content, $dataInput);
+            $rules.find('.cybawv-rule-type').last().trigger('focus');
         });
 
         // Remove rule
         $content.on('click.cybawv', '.cybawv-rule-remove', function() {
             $(this).closest('.cybawv-rule').remove();
             updateData($content, $dataInput);
+            $content.find('.cybawv-add-rule').trigger('focus');
         });
 
         // Delete all rules
@@ -392,15 +435,60 @@
             $content.find('.cybawv-rules').empty();
             updateData($content, $dataInput);
             updateStatus($wrapper, false);
+            $content.find('.cybawv-add-rule').trigger('focus');
         });
 
         // Done button
         $content.on('click.cybawv', '.cybawv-done-button', function(e) {
             e.preventDefault();
-            $panel.slideUp(200);
+
+            // The server cannot save a condition without a value.
+            var $incomplete = findIncompleteControls($content);
+            if ($incomplete.length) {
+                showMessage($content, cybawvData.i18n.incomplete);
+                $incomplete.first().trigger('focus');
+                return;
+            }
+
+            closePanel($button, $panel);
+            $button.trigger('focus');
             var data = getVisibilityData($dataInput);
             updateStatus($wrapper, data.rules && data.rules.length > 0);
         });
+    }
+
+    /**
+     * Find selects that still need a value
+     */
+    function findIncompleteControls($content) {
+        return $content.find('.cybawv-rule-taxonomy, .cybawv-rule-value, .cybawv-rule-values').filter(function() {
+            var value = $(this).val();
+            return !value || value.length === 0;
+        });
+    }
+
+    /**
+     * Show a message in the panel, or hide it when the text is empty
+     */
+    function showMessage($content, text) {
+        $content.find('.cybawv-visibility-message').prop('hidden', !text).text(text);
+    }
+
+    /**
+     * Maximum number of rules per widget
+     */
+    function getMaxRules() {
+        // wp_localize_script() may turn numbers into strings.
+        return parseInt(cybawvData.maxRules, 10) || 50;
+    }
+
+    /**
+     * Disable "Add condition" when the limit is reached
+     */
+    function updateRuleLimit($content) {
+        var limitReached = $content.find('.cybawv-rule').length >= getMaxRules();
+        $content.find('.cybawv-add-rule').prop('disabled', limitReached);
+        showMessage($content, limitReached ? cybawvData.i18n.limitReached : '');
     }
 
     /**
@@ -443,6 +531,7 @@
         });
 
         $dataInput.val(JSON.stringify(data));
+        updateRuleLimit($content);
 
         // Trigger change to mark widget as needing save
         $dataInput.trigger('change');
@@ -556,6 +645,14 @@
         }
 
         return rule;
+    }
+
+    /**
+     * Whether the type is offered in the condition type list.
+     */
+    function isKnownRuleType(type) {
+        return ['page', 'category', 'post_type', 'taxonomy', 'user_role', 'front_page', 'blog', 'archive',
+            'search', '404', 'single', 'logged_in', 'logged_out'].indexOf(type) !== -1;
     }
 
     /**

@@ -1,9 +1,18 @@
 {
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/wp-admin/widgets.php",
 	"login": true,
-	"plugins": [
-		"plugin-check"
-	],
 	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "cybokron-advanced-widget-visibility"
+			},
+			"options": {
+				"activate": true
+			}
+		},
 		{
 			"step": "installPlugin",
 			"pluginData": {

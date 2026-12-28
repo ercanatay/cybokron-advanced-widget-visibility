@@ -4,24 +4,40 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-org-deploy
+  cancel-in-progress: false
+
 jobs:
   validate:
     name: Pre-deploy checks
+    # Pre-releases must not reach WordPress.org. The deploy job needs this one, so it is skipped too.
+    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.1'
-          tools: composer
+          coverage: none
 
       - name: PHP syntax check
-        run: find . -name '*.php' -not -path './.git/*' | xargs -n1 php -l
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Regression tests
+        run: php tests/run.php
 
       - name: Version consistency check
+        env:
+          TAG: ${{ github.ref_name }}
         run: |
           HEADER_VER=$(grep -oP "Version:\s*\K[0-9.]+" cybokron-advanced-widget-visibility.php | head -1)
           CONST_VER=$(grep -oP "CYBAWV_VERSION',\s*'\K[0-9.]+" cybokron-advanced-widget-visibility.php)
@@ -30,14 +46,20 @@ jobs:
           echo "Plugin header:  $HEADER_VER"
           echo "PHP constant:   $CONST_VER"
           echo "readme.txt:     $README_VER"
+          echo "Release tag:    $TAG"
 
           FAIL=0
           if [ "$HEADER_VER" != "$CONST_VER" ]; then
-            echo "::error::Version mismatch: plugin header ($HEADER_VER) != WVD_VERSION ($CONST_VER)"
+            echo "::error::Version mismatch: plugin header ($HEADER_VER) != CYBAWV_VERSION ($CONST_VER)"
             FAIL=1
           fi
           if [ "$HEADER_VER" != "$README_VER" ]; then
             echo "::error::Version mismatch: plugin header ($HEADER_VER) != readme.txt Stable tag ($README_VER)"
+            FAIL=1
+          fi
+          # The deploy action takes the published version from the tag.
+          if [ "$HEADER_VER" != "${TAG#v}" ]; then
+            echo "::error::Version mismatch: plugin header ($HEADER_VER) != release tag ($TAG)"
             FAIL=1
           fi
           exit $FAIL
@@ -47,8 +69,7 @@ jobs:
           SLUG="cybokron-advanced-widget-visibility"
           FAIL=0
 
-          BAD=$(grep -rn --include='*.php' -E "(__\(|_e\(|esc_html__\(|esc_html_e\(|esc_attr__\(|esc_attr_e\()" . \
-            | grep -v ".git/" \
+          BAD=$(grep -rn --include='*.php' -E "(__\(|_e\(|esc_html__\(|esc_html_e\(|esc_attr__\(|esc_attr_e\()" . --exclude-dir=.git --exclude-dir=tests \
             | grep "'[^']*'" \
             | grep -v "'${SLUG}'" \
             | grep -v "// phpcs" \
@@ -89,9 +110,17 @@ jobs:
       - name: Forbidden files check
         run: |
           FAIL=0
-          for PATTERN in tests/ scripts/ .jules/ .Jules/ composer.lock node_modules/; do
+          for PATTERN in .jules .Jules composer.lock node_modules vendor; do
             if [ -e "$PATTERN" ]; then
-              echo "::error::Forbidden path found in repo: $PATTERN (should be in .distignore)"
+              echo "::error::Forbidden path found in repo: $PATTERN"
+              FAIL=1
+            fi
+          done
+
+          # These stay in the repository but must not be packaged.
+          for PATTERN in .github tests README.md blueprint.json .distignore; do
+            if ! grep -qxF "$PATTERN" .distignore; then
+              echo "::error::$PATTERN is missing from .distignore"
               FAIL=1
             fi
           done
@@ -125,7 +154,7 @@ jobs:
       - name: ABSPATH guard check
         run: |
           FAIL=0
-          for FILE in $(find . -name '*.php' -not -path './.git/*'); do
+          for FILE in $(find . -name '*.php' -not -path './.git/*' -not -path './tests/*'); do
             if grep -q "WP_UNINSTALL_PLUGIN" "$FILE"; then
               continue
             fi
@@ -145,8 +174,9 @@ jobs:
           FAIL=0
           PATTERNS="load_plugin_textdomain\b"
 
-          FOUND=$(grep -rn --include='*.php' -E "$PATTERNS" . --exclude-dir=.git || true)
-          REAL=$(echo "$FOUND" | grep -v "^\s*//" | grep -v "^\s*\*" | grep -v "^$" || true)
+          FOUND=$(grep -rn --include='*.php' -E "$PATTERNS" . --exclude-dir=.git --exclude-dir=tests || true)
+          # The single annotated call is needed before WordPress 6.8.
+          REAL=$(echo "$FOUND" | grep -v "phpcs:ignore PluginCheck" | grep -v "^\s*//" | grep -v "^\s*\*" | grep -v "^$" || true)
 
           if [ -n "$REAL" ]; then
             echo "::error::Discouraged function(s) found:"
@@ -159,12 +189,16 @@ jobs:
     name: Deploy to WordPress.org SVN
     needs: validate
     runs-on: ubuntu-latest
+    # Configure required reviewers and keep the SVN secrets in this environment.
+    environment: wordpress-org
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: WordPress Plugin Deploy
-        uses: 10up/action-wordpress-plugin-deploy@stable
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}

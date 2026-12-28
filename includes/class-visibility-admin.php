@@ -16,6 +16,18 @@ if (!defined('ABSPATH')) {
 class Cybawv_Visibility_Admin {
 
     /**
+     * Upper bound for rules per widget and roles per rule.
+     */
+    const HARD_LIMIT = 200;
+
+    /**
+     * Messages for widgets whose submitted rules could not be saved, keyed by widget ID.
+     *
+     * @var array<string, string>
+     */
+    private $save_notices = [];
+
+    /**
      * Constructor
      */
     public function __construct() {
@@ -57,6 +69,7 @@ class Cybawv_Visibility_Admin {
             'taxonomies' => $taxonomies,
             'taxonomyTerms' => $this->get_taxonomy_terms($taxonomies),
             'roles' => $this->get_user_roles(),
+            'maxRules' => $this->get_max_rules(),
             'i18n' => [
                 'visibility' => __('Visibility', 'cybokron-advanced-widget-visibility'),
                 'show' => __('Show', 'cybokron-advanced-widget-visibility'),
@@ -90,6 +103,11 @@ class Cybawv_Visibility_Admin {
                 'delete' => __('Delete', 'cybokron-advanced-widget-visibility'),
                 'selectPage' => __('Select a page...', 'cybokron-advanced-widget-visibility'),
                 'selectCategory' => __('Select a category...', 'cybokron-advanced-widget-visibility'),
+                'conditionType' => __('Condition type', 'cybokron-advanced-widget-visibility'),
+                'unavailable' => __('currently unavailable', 'cybokron-advanced-widget-visibility'),
+                'incomplete' => __('Select a value for every condition or remove the empty ones.', 'cybokron-advanced-widget-visibility'),
+                'limitReached' => __('The maximum number of conditions has been reached.', 'cybokron-advanced-widget-visibility'),
+                'roleHint' => __('Logged-out visitors have no role, so they never match this condition.', 'cybokron-advanced-widget-visibility'),
             ]
         ]);
     }
@@ -103,25 +121,14 @@ class Cybawv_Visibility_Admin {
             'hierarchical' => true,
         ]);
 
-        // Build a set of parent IDs from the fetched pages to avoid N+1 queries.
-        $parent_ids = [];
-        foreach ($pages as $page) {
-            if ($page->post_parent > 0) {
-                $parent_ids[$page->post_parent] = true;
-            }
-        }
-
         $options = [];
         foreach ($pages as $page) {
             $depth = count(get_post_ancestors($page->ID));
             $prefix = str_repeat('— ', $depth);
-            // Sanitize titles before sending to the admin UI to avoid XSS via stored content.
-            $title = sanitize_text_field($page->post_title);
             $options[] = [
                 'id' => $page->ID,
-                'title' => $prefix . $title,
+                'title' => $prefix . $this->clean_label($page->post_title),
                 'parent' => $page->post_parent,
-                'hasChildren' => isset($parent_ids[$page->ID]),
             ];
         }
 
@@ -137,39 +144,51 @@ class Cybawv_Visibility_Admin {
             'hierarchical' => true,
         ]);
 
-        // Build lookup maps to avoid N+1 queries and per-category parent walks.
-        $cat_by_id = [];
-        $parent_ids = [];
-        foreach ($categories as $cat) {
-            $cat_by_id[$cat->term_id] = $cat;
-            if ($cat->parent > 0) {
-                $parent_ids[$cat->parent] = true;
+        return $this->build_term_options($categories);
+    }
+
+    /**
+     * Build select options with a depth indicator from a full list of terms.
+     */
+    private function build_term_options($terms) {
+        // Depth comes from a lookup map, so no query runs per term.
+        $terms_by_id = [];
+        foreach ($terms as $term) {
+            if (is_object($term) && isset($term->term_id)) {
+                $terms_by_id[$term->term_id] = $term;
             }
         }
 
         $options = [];
-        foreach ($categories as $cat) {
-            // Calculate depth via lookup map with a guard against circular references.
+        foreach ($terms_by_id as $term) {
             $depth = 0;
-            $parent = $cat->parent;
+            $parent = $term->parent;
             $seen = [];
-            while ($parent > 0 && isset($cat_by_id[$parent]) && !isset($seen[$parent])) {
+            // Guard against circular references.
+            while ($parent > 0 && isset($terms_by_id[$parent]) && !isset($seen[$parent])) {
                 $seen[$parent] = true;
                 $depth++;
-                $parent = $cat_by_id[$parent]->parent;
+                $parent = $terms_by_id[$parent]->parent;
             }
-            $prefix = str_repeat('— ', $depth);
-            // Sanitize category names before localizing to JS to prevent XSS.
-            $name = sanitize_text_field($cat->name);
+
             $options[] = [
-                'id' => $cat->term_id,
-                'title' => $prefix . $name,
-                'parent' => $cat->parent,
-                'hasChildren' => isset($parent_ids[$cat->term_id]),
+                'id' => $term->term_id,
+                'title' => str_repeat('— ', $depth) . $this->clean_label($term->name),
+                'parent' => $term->parent,
             ];
         }
 
         return $options;
+    }
+
+    /**
+     * Turn a stored name into plain text for the admin UI.
+     *
+     * WordPress stores term names HTML-encoded and admin.js escapes on output, so
+     * decoding here prevents "R&amp;D". Tags are stripped after decoding.
+     */
+    private function clean_label($text) {
+        return sanitize_text_field(html_entity_decode((string) $text, ENT_QUOTES, 'UTF-8'));
     }
 
     /**
@@ -183,7 +202,7 @@ class Cybawv_Visibility_Admin {
             if ($pt->name === 'attachment') continue;
             $options[] = [
                 'id' => $pt->name,
-                'title' => sanitize_text_field($pt->labels->singular_name),
+                'title' => $this->clean_label($pt->labels->singular_name),
             ];
         }
 
@@ -211,7 +230,7 @@ class Cybawv_Visibility_Admin {
 
             $options[] = [
                 'id' => sanitize_key($taxonomy->name),
-                'title' => sanitize_text_field($label),
+                'title' => $this->clean_label($label),
             ];
         }
 
@@ -254,32 +273,7 @@ class Cybawv_Visibility_Admin {
                 continue;
             }
 
-            $options = [];
-            foreach ($terms as $term) {
-                if (!($term instanceof WP_Term)) {
-                    continue;
-                }
-
-                $depth = count(get_ancestors($term->term_id, $taxonomy, 'taxonomy'));
-                $prefix = str_repeat('— ', $depth);
-
-                $children = get_terms([
-                    'taxonomy' => $taxonomy,
-                    'hide_empty' => false,
-                    'parent' => $term->term_id,
-                    'number' => 1,
-                    'fields' => 'ids',
-                ]);
-
-                $options[] = [
-                    'id' => $term->term_id,
-                    'title' => $prefix . sanitize_text_field($term->name),
-                    'parent' => $term->parent,
-                    'hasChildren' => is_array($children) && !empty($children),
-                ];
-            }
-
-            $terms_by_taxonomy[$taxonomy] = $options;
+            $terms_by_taxonomy[$taxonomy] = $this->build_term_options($terms);
         }
 
         return $terms_by_taxonomy;
@@ -307,7 +301,7 @@ class Cybawv_Visibility_Admin {
 
             $options[] = [
                 'id' => sanitize_key($slug),
-                'title' => sanitize_text_field($label),
+                'title' => $this->clean_label($label),
             ];
         }
 
@@ -316,22 +310,6 @@ class Cybawv_Visibility_Admin {
         });
 
         return $options;
-    }
-
-    /**
-     * Get available role slugs.
-     */
-    private function get_role_slugs() {
-        $roles = $this->get_user_roles();
-        $role_slugs = [];
-
-        foreach ($roles as $role) {
-            if (!empty($role['id']) && is_scalar($role['id'])) {
-                $role_slugs[] = sanitize_key((string) $role['id']);
-            }
-        }
-
-        return array_values(array_unique($role_slugs));
     }
 
     /**
@@ -360,12 +338,15 @@ class Cybawv_Visibility_Admin {
             return;
         }
 
-        $visibility = isset($instance['cybawv_visibility']) ? $instance['cybawv_visibility'] : [];
+        $visibility = isset($instance['cybawv_visibility']) && is_array($instance['cybawv_visibility'])
+            ? $instance['cybawv_visibility']
+            : [];
         $widget_id = $widget->id;
+        $panel_id = 'cybawv-panel-' . $widget_id;
         ?>
         <div class="cybawv-visibility-wrapper" data-widget-id="<?php echo esc_attr($widget_id); ?>">
             <p class="cybawv-visibility-toggle">
-                <button type="button" class="button cybawv-visibility-button">
+                <button type="button" class="button cybawv-visibility-button" aria-expanded="false" aria-controls="<?php echo esc_attr($panel_id); ?>">
                     <?php esc_html_e('Visibility', 'cybokron-advanced-widget-visibility'); ?>
                 </button>
                 <?php if (!empty($visibility['rules'])): ?>
@@ -373,7 +354,11 @@ class Cybawv_Visibility_Admin {
                 <?php endif; ?>
             </p>
 
-            <div class="cybawv-visibility-panel" style="display: none;">
+            <?php if (isset($this->save_notices[$widget_id])): ?>
+                <p class="cybawv-visibility-message" role="alert"><?php echo esc_html($this->save_notices[$widget_id]); ?></p>
+            <?php endif; ?>
+
+            <div class="cybawv-visibility-panel" id="<?php echo esc_attr($panel_id); ?>" style="display: none;">
                 <input type="hidden"
                        name="<?php echo esc_attr($widget->get_field_name('cybawv_visibility')); ?>"
                        class="cybawv-visibility-data"
@@ -389,6 +374,9 @@ class Cybawv_Visibility_Admin {
 
     /**
      * Save visibility settings
+     *
+     * A widget without rules is public, so stored rules are only replaced by a
+     * complete, readable submission. Everything else keeps the stored rules.
      */
     public function save_visibility_settings($instance, $new_instance, $old_instance, $widget) {
         // Defensive check: avoid offset assignment on non-array instances.
@@ -396,200 +384,188 @@ class Cybawv_Visibility_Admin {
             return $instance;
         }
 
-        // Security: Verify user has permission to manage widgets
-        if (!current_user_can('edit_theme_options')) {
-            // Restore old visibility settings if present to prevent data loss
-            if (isset($old_instance['cybawv_visibility'])) {
-                $instance['cybawv_visibility'] = $old_instance['cybawv_visibility'];
-            }
-            return $instance;
+        $visibility = is_array($old_instance) && isset($old_instance['cybawv_visibility'])
+            ? $old_instance['cybawv_visibility']
+            : null;
+
+        // Security: Only users who can manage widgets may change the rules.
+        if (current_user_can('edit_theme_options')
+            && is_array($new_instance)
+            && isset($new_instance['cybawv_visibility'])
+        ) {
+            $widget_id = is_object($widget) && isset($widget->id) ? (string) $widget->id : '';
+            $visibility = $this->prepare_visibility($new_instance['cybawv_visibility'], $visibility, $widget_id);
         }
 
-        if (isset($new_instance['cybawv_visibility'])) {
-            $data = $new_instance['cybawv_visibility'];
-            if (is_string($data)) {
-                $data = json_decode(wp_unslash($data), true);
-            }
-            $instance['cybawv_visibility'] = $this->sanitize_visibility_data($data);
+        // Never let the raw value through: some widgets return the submitted data as is.
+        unset($instance['cybawv_visibility']);
+        if (null !== $visibility) {
+            $instance['cybawv_visibility'] = $visibility;
         }
+
         return $instance;
     }
 
     /**
-     * Sanitize visibility data
+     * Turn submitted visibility data into the value to store.
      *
-     * Security hardening:
-     * - Whitelist allowed rule types to prevent injection
-     * - Limit rules to 50 max to prevent DoS/resource exhaustion
-     * - Validate taxonomy and role payloads
-     * - Limit value length to 100 characters to prevent database bloat
+     * @param mixed      $data      Submitted value, a JSON string or an array.
+     * @param mixed|null $stored    Currently stored value, null if there is none.
+     * @param string     $widget_id Widget ID, used to show a notice in the widget form.
+     * @return mixed|null
      */
-    private function sanitize_visibility_data($data) {
-        if (!is_array($data)) {
-            return [];
+    private function prepare_visibility($data, $stored, $widget_id) {
+        if (is_string($data)) {
+            // WordPress already removed the slashes before calling the widget update.
+            $data = json_decode($data, true);
         }
 
-        $sanitized = [
-            'action' => isset($data['action']) && in_array($data['action'], ['show', 'hide'], true) ? $data['action'] : 'show',
-            'match_all' => !empty($data['match_all']),
-            'rules' => [],
-        ];
+        // Rules are cleared only by an explicit empty "rules" list.
+        if (!is_array($data) || !isset($data['rules']) || !is_array($data['rules'])) {
+            return $stored;
+        }
 
-        // Whitelist of allowed rule types for security
-        $allowed_types = [
-            'page', 'category', 'post_type', 'front_page', 'blog',
-            'archive', 'search', '404', 'single', 'logged_in', 'logged_out',
-            'taxonomy', 'user_role',
-        ];
+        $stored_count = is_array($stored) && isset($stored['rules']) && is_array($stored['rules'])
+            ? count($stored['rules'])
+            : 0;
 
-        // Maximum number of rules — read from settings or default to 50
-        $settings = get_option('cybawv_settings', []);
-        $max_rules = isset($settings['max_rules']) ? absint($settings['max_rules']) : 50;
-        $max_rules = max(1, min(200, $max_rules));
+        // Lowering the limit must not cut rules that are already stored.
+        $max_rules = min(self::HARD_LIMIT, max($this->get_max_rules(), $stored_count));
+        $submitted_rules = array_slice($data['rules'], 0, $max_rules);
 
-        // Maximum value length to prevent database bloat
-        $max_value_length = 100;
-
-        // Maximum number of role values in one rule
-        $max_role_values = 20;
-
-        $valid_post_types = array_map('sanitize_key', get_post_types(['public' => true], 'names'));
-        $valid_roles = $this->get_role_slugs();
-
-        if (!empty($data['rules']) && is_array($data['rules'])) {
-            $count = 0;
-            foreach ($data['rules'] as $rule) {
-                // Enforce rule limit
-                if ($count >= $max_rules) {
-                    break;
-                }
-
-                if (!is_array($rule) || !isset($rule['type']) || !is_scalar($rule['type'])) {
-                    continue;
-                }
-
-                // Sanitize and validate type against whitelist
-                $type = sanitize_key((string) $rule['type']);
-                if (!in_array($type, $allowed_types, true)) {
-                    continue;
-                }
-
-                // Sanitize and limit value length
-                $value = '';
-                if (isset($rule['value']) && is_scalar($rule['value'])) {
-                    $value = sanitize_text_field((string) $rule['value']);
-                }
-                if (strlen($value) > $max_value_length) {
-                    $value = substr($value, 0, $max_value_length);
-                }
-
-                $sanitized_rule = [
-                    'type' => $type,
-                    'include_children' => !empty($rule['include_children']),
-                    'include_descendants' => !empty($rule['include_descendants']),
-                ];
-
-                if ('user_role' === $type) {
-                    $candidate_roles = [];
-
-                    if (isset($rule['values']) && is_array($rule['values'])) {
-                        $candidate_roles = $rule['values'];
-                    } elseif ($value !== '') {
-                        // Backward-compatible fallback if a single scalar role value is provided.
-                        $candidate_roles = [$value];
-                    }
-
-                    $roles = [];
-                    foreach ($candidate_roles as $candidate_role) {
-                        if (count($roles) >= $max_role_values) {
-                            break;
-                        }
-
-                        if (!is_scalar($candidate_role)) {
-                            continue;
-                        }
-
-                        $role_slug = sanitize_key((string) $candidate_role);
-                        if ($role_slug !== '' && in_array($role_slug, $valid_roles, true)) {
-                            $roles[] = $role_slug;
-                        }
-                    }
-
-                    $roles = array_values(array_unique($roles));
-                    if (empty($roles)) {
-                        continue;
-                    }
-
-                    $sanitized_rule['values'] = $roles;
-                    $sanitized_rule['value'] = '';
-                    $sanitized_rule['include_children'] = false;
-                    $sanitized_rule['include_descendants'] = false;
-                    $sanitized['rules'][] = $sanitized_rule;
-                    $count++;
-                    continue;
-                }
-
-                if ('taxonomy' === $type) {
-                    if (!isset($rule['taxonomy']) || !is_scalar($rule['taxonomy'])) {
-                        continue;
-                    }
-
-                    $taxonomy = sanitize_key((string) $rule['taxonomy']);
-                    if (!$this->is_valid_hierarchical_taxonomy($taxonomy)) {
-                        continue;
-                    }
-
-                    $term_id = absint($value);
-                    if ($term_id <= 0) {
-                        continue;
-                    }
-
-                    $term = get_term($term_id, $taxonomy);
-                    if (!($term instanceof WP_Term) || is_wp_error($term)) {
-                        continue;
-                    }
-
-                    $sanitized_rule['taxonomy'] = $taxonomy;
-                    $sanitized_rule['value'] = (string) $term_id;
-                    $sanitized['rules'][] = $sanitized_rule;
-                    $count++;
-                    continue;
-                }
-
-                if ('post_type' === $type) {
-                    $value = sanitize_key($value);
-                    if ($value === '' || !in_array($value, $valid_post_types, true)) {
-                        continue;
-                    }
-
-                    $sanitized_rule['value'] = $value;
-                    $sanitized_rule['include_children'] = false;
-                    $sanitized_rule['include_descendants'] = false;
-                    $sanitized['rules'][] = $sanitized_rule;
-                    $count++;
-                    continue;
-                }
-
-                if (in_array($type, ['page', 'category'], true)) {
-                    $entity_id = absint($value);
-                    if ($entity_id <= 0) {
-                        continue;
-                    }
-
-                    $sanitized_rule['value'] = (string) $entity_id;
-                    $sanitized['rules'][] = $sanitized_rule;
-                    $count++;
-                    continue;
-                }
-
-                $sanitized_rule['value'] = $value;
-                $sanitized_rule['include_children'] = false;
-                $sanitized_rule['include_descendants'] = false;
-                $sanitized['rules'][] = $sanitized_rule;
-                $count++;
+        $rules = [];
+        foreach ($submitted_rules as $submitted_rule) {
+            $rule = $this->sanitize_rule($submitted_rule);
+            if (null !== $rule) {
+                $rules[] = $rule;
             }
         }
 
-        return $sanitized;
+        if (count($rules) < count($data['rules'])) {
+            // Dropping a rule can make the widget visible to more people.
+            if ($stored_count > 0) {
+                $this->save_notices[$widget_id] = __('The visibility conditions were incomplete or over the limit. The previous conditions were kept.', 'cybokron-advanced-widget-visibility');
+                return $stored;
+            }
+            $this->save_notices[$widget_id] = __('Visibility conditions that were incomplete or over the limit were not saved.', 'cybokron-advanced-widget-visibility');
+        }
+
+        return [
+            'action' => isset($data['action']) && 'hide' === $data['action'] ? 'hide' : 'show',
+            'match_all' => !empty($data['match_all']),
+            'rules' => $rules,
+        ];
+    }
+
+    /**
+     * Maximum number of rules per widget from the settings.
+     */
+    private function get_max_rules() {
+        $settings = get_option('cybawv_settings', []);
+        $max_rules = isset($settings['max_rules']) ? absint($settings['max_rules']) : 50;
+
+        return max(1, min(self::HARD_LIMIT, $max_rules));
+    }
+
+    /**
+     * Sanitize a single rule
+     *
+     * Checks the format only. A role, taxonomy, post type, page or term that does
+     * not exist right now is kept, because its plugin may be inactive or it may
+     * belong to another language. The frontend decides how to treat it.
+     *
+     * @param mixed $rule Submitted rule.
+     * @return array|null Sanitized rule, null if it is malformed or has no value.
+     */
+    private function sanitize_rule($rule) {
+        // Maximum value length to prevent database bloat
+        $max_value_length = 100;
+
+        if (!is_array($rule) || !isset($rule['type']) || !is_scalar($rule['type'])) {
+            return null;
+        }
+
+        $type = sanitize_key((string) $rule['type']);
+        $value = isset($rule['value']) && is_scalar($rule['value'])
+            ? sanitize_text_field((string) $rule['value'])
+            : '';
+
+        // A shortened value would point to a different target.
+        if (strlen($value) > $max_value_length) {
+            return null;
+        }
+
+        $sanitized = [
+            'type' => $type,
+            'include_children' => false,
+            'include_descendants' => false,
+            'value' => '',
+        ];
+
+        switch ($type) {
+            case 'user_role':
+                // Backward-compatible fallback if a single scalar role value is provided.
+                $candidates = isset($rule['values']) && is_array($rule['values']) ? $rule['values'] : [$value];
+                if (count($candidates) > self::HARD_LIMIT) {
+                    return null;
+                }
+
+                $roles = [];
+                foreach ($candidates as $candidate) {
+                    $role = is_scalar($candidate) ? sanitize_key((string) $candidate) : '';
+                    if (strlen($role) > $max_value_length) {
+                        return null;
+                    }
+                    if ($role !== '') {
+                        $roles[] = $role;
+                    }
+                }
+
+                if (empty($roles)) {
+                    return null;
+                }
+
+                $sanitized['values'] = array_values(array_unique($roles));
+                return $sanitized;
+
+            case 'post_type':
+                $sanitized['value'] = sanitize_key($value);
+                return $sanitized['value'] !== '' ? $sanitized : null;
+
+            case 'taxonomy':
+                $taxonomy = isset($rule['taxonomy']) && is_scalar($rule['taxonomy'])
+                    ? sanitize_key((string) $rule['taxonomy'])
+                    : '';
+                // Categories have their own rule type.
+                if ($taxonomy === '' || $taxonomy === 'category' || strlen($taxonomy) > $max_value_length) {
+                    return null;
+                }
+                $sanitized['taxonomy'] = $taxonomy;
+                // Fall through: the term ID is handled like a page or category ID.
+
+            case 'page':
+            case 'category':
+                $id = absint($value);
+                if ($id <= 0) {
+                    return null;
+                }
+                $sanitized['value'] = (string) $id;
+                $sanitized['include_children'] = !empty($rule['include_children']);
+                $sanitized['include_descendants'] = !empty($rule['include_descendants']);
+                return $sanitized;
+
+            case 'front_page':
+            case 'blog':
+            case 'archive':
+            case 'search':
+            case '404':
+            case 'single':
+            case 'logged_in':
+            case 'logged_out':
+                return $sanitized;
+
+            default:
+                return null;
+        }
     }
 }

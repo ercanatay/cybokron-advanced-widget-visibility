@@ -39,7 +39,7 @@ class Cybawv_Admin_Page {
         add_menu_page(
             __('Widget Visibility', 'cybokron-advanced-widget-visibility'),
             __('Widget Visibility', 'cybokron-advanced-widget-visibility'),
-            'edit_theme_options',
+            'manage_options',
             'cybawv-settings',
             [$this, 'render_page'],
             'dashicons-visibility',
@@ -124,10 +124,10 @@ class Cybawv_Admin_Page {
                    name="<?php echo esc_attr($this->option_name); ?>[global_bypass]"
                    value="1"
                    <?php checked($checked); ?>>
-            <?php esc_html_e('Temporarily disable all visibility rules', 'cybokron-advanced-widget-visibility'); ?>
+            <?php esc_html_e('Temporarily disable all visibility rules for administrators', 'cybokron-advanced-widget-visibility'); ?>
         </label>
         <p class="description">
-            <?php esc_html_e('All rules are ignored and widgets are shown everywhere. Useful for debugging.', 'cybokron-advanced-widget-visibility'); ?>
+            <?php esc_html_e('Users who can manage widgets see every widget. Visitors are not affected. Useful for debugging.', 'cybokron-advanced-widget-visibility'); ?>
         </p>
         <?php
     }
@@ -177,7 +177,7 @@ class Cybawv_Admin_Page {
      * Render the settings page.
      */
     public function render_page() {
-        if (!current_user_can('edit_theme_options')) {
+        if (!current_user_can('manage_options')) {
             return;
         }
         ?>

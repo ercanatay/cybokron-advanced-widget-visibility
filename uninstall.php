@@ -10,29 +10,27 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$cybawv_settings = get_option( 'cybawv_settings', [] );
+require_once __DIR__ . '/includes/class-widget-data.php';
 
-if ( ! empty( $cybawv_settings['delete_data_on_uninstall'] ) ) {
-	// Remove cybawv_visibility from all widget instances.
-	$cybawv_sidebars = get_option( 'sidebars_widgets', [] );
-	foreach ( $cybawv_sidebars as $cybawv_sidebar_id => $cybawv_widgets ) {
-		if ( ! is_array( $cybawv_widgets ) ) {
-			continue;
+if ( is_multisite() ) {
+	$cybawv_offset = 0;
+	do {
+		$cybawv_site_ids = get_sites(
+			[
+				'fields'  => 'ids',
+				'number'  => 100,
+				'offset'  => $cybawv_offset,
+				'orderby' => 'id',
+			]
+		);
+		foreach ( $cybawv_site_ids as $cybawv_site_id ) {
+			// Each site follows its own "delete data" setting.
+			switch_to_blog( $cybawv_site_id );
+			Cybawv_Widget_Data::uninstall_site();
+			restore_current_blog();
 		}
-		foreach ( $cybawv_widgets as $cybawv_widget_id ) {
-			// widget_id format: widget-type-N
-			if ( ! preg_match( '/^(.+)-(\d+)$/', $cybawv_widget_id, $cybawv_matches ) ) {
-				continue;
-			}
-			$cybawv_option    = 'widget_' . $cybawv_matches[1];
-			$cybawv_instances = get_option( $cybawv_option, [] );
-			if ( is_array( $cybawv_instances ) && isset( $cybawv_instances[ (int) $cybawv_matches[2] ]['cybawv_visibility'] ) ) {
-				unset( $cybawv_instances[ (int) $cybawv_matches[2] ]['cybawv_visibility'] );
-				update_option( $cybawv_option, $cybawv_instances );
-			}
-		}
-	}
+		$cybawv_offset += 100;
+	} while ( count( $cybawv_site_ids ) === 100 );
+} else {
+	Cybawv_Widget_Data::uninstall_site();
 }
-
-// Always remove plugin settings on uninstall.
-delete_option( 'cybawv_settings' );
