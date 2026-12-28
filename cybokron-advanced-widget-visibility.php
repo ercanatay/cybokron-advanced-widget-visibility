@@ -76,6 +76,7 @@ final class Cybawv_Plugin {
      * @since 1.0.0
      */
     private function load_dependencies() {
+        require_once CYBAWV_PLUGIN_DIR . 'includes/class-widget-data.php';
         require_once CYBAWV_PLUGIN_DIR . 'includes/class-visibility-admin.php';
         require_once CYBAWV_PLUGIN_DIR . 'includes/class-visibility-frontend.php';
         require_once CYBAWV_PLUGIN_DIR . 'includes/class-admin-page.php';
@@ -87,6 +88,11 @@ final class Cybawv_Plugin {
      * @since 1.0.0
      */
     private function init_hooks() {
+        // Carry over rules saved by 1.7.0 and older before any widget is displayed.
+        Cybawv_Widget_Data::maybe_migrate();
+
+        add_action('init', [$this, 'load_bundled_translations']);
+
         // Initialize data handling hooks (must also run for REST widget updates).
         new Cybawv_Visibility_Admin();
 
@@ -96,6 +102,19 @@ final class Cybawv_Plugin {
         // Initialize admin settings page
         if (is_admin()) {
             new Cybawv_Admin_Page();
+        }
+    }
+
+    /**
+     * Load the bundled translations on WordPress versions that ignore the Domain Path header.
+     *
+     * WordPress 6.8 and newer load them automatically.
+     *
+     * @since 1.9.2
+     */
+    public function load_bundled_translations() {
+        if (version_compare($GLOBALS['wp_version'], '6.8', '<')) {
+            load_plugin_textdomain('cybokron-advanced-widget-visibility', false, dirname(CYBAWV_PLUGIN_BASENAME) . '/languages'); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Needed before WordPress 6.8.
         }
     }
 }

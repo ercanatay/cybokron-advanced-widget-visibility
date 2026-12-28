@@ -26,22 +26,104 @@ class Cybawv_Visibility_Frontend {
      * Constructor
      */
     public function __construct() {
-        add_filter('widget_display_callback', [$this, 'filter_widget_display'], 10, 3);
+        // Runs before themes that render the widget themselves on this hook at priority 10.
+        add_filter('widget_display_callback', [$this, 'filter_widget_display'], 5, 3);
+        // Conditional tags are only reliable once the main query has run.
+        add_action('wp', [$this, 'enable_sidebar_filter']);
+        add_filter('rest_prepare_widget', [$this, 'filter_rest_widget']);
+    }
+
+    /**
+     * Remove hidden widgets from the sidebar lists on frontend page views.
+     *
+     * Covers themes that read the lists directly, and lets a sidebar with only
+     * hidden widgets count as inactive. It must not run where the lists are edited
+     * and saved: admin, Customizer. REST requests end before the "wp" action.
+     */
+    public function enable_sidebar_filter() {
+        if (!is_admin() && !is_customize_preview()) {
+            add_filter('sidebars_widgets', [$this, 'filter_sidebars_widgets'], 20);
+        }
+    }
+
+    /**
+     * Drop hidden widgets from each registered sidebar.
+     */
+    public function filter_sidebars_widgets($sidebars) {
+        global $wp_registered_widgets;
+
+        if (!is_array($sidebars)) {
+            return $sidebars;
+        }
+
+        foreach ($sidebars as $sidebar_id => $widget_ids) {
+            if ('wp_inactive_widgets' === $sidebar_id || !is_array($widget_ids)) {
+                continue;
+            }
+
+            $visible = [];
+            foreach ($widget_ids as $widget_id) {
+                $registered = is_scalar($widget_id) && isset($wp_registered_widgets[$widget_id])
+                    ? $wp_registered_widgets[$widget_id]
+                    : [];
+                $widget = isset($registered['callback']) && is_array($registered['callback']) && isset($registered['callback'][0])
+                    ? $registered['callback'][0]
+                    : null;
+
+                if ($widget instanceof WP_Widget && isset($registered['params'][0]['number'])) {
+                    $number = $registered['params'][0]['number'];
+                    $instances = $widget->get_settings();
+                    if (isset($instances[$number]) && $this->is_hidden($instances[$number])) {
+                        continue;
+                    }
+                }
+
+                $visible[] = $widget_id;
+            }
+
+            $sidebars[$sidebar_id] = $visible;
+        }
+
+        return $sidebars;
+    }
+
+    /**
+     * Remove widget settings from REST responses for users who cannot manage widgets.
+     *
+     * Core returns them to anonymous requests when a sidebar uses "show_in_rest".
+     */
+    public function filter_rest_widget($response) {
+        if ($response instanceof WP_REST_Response && !current_user_can('edit_theme_options')) {
+            $data = $response->get_data();
+            if (is_array($data)) {
+                unset($data['instance'], $data['rendered_form']);
+                $response->set_data($data);
+            }
+        }
+
+        return $response;
     }
 
     /**
      * Filter widget display based on visibility rules
      */
     public function filter_widget_display($instance, $widget, $args) {
-        // Global bypass: skip all visibility rules when enabled
-        $settings = get_option('cybawv_settings', []);
-        if (!empty($settings['global_bypass'])) {
-            return $instance;
-        }
+        return $this->is_hidden($instance) ? false : $instance;
+    }
 
+    /**
+     * Whether the visibility rules hide a widget instance for the current request.
+     */
+    private function is_hidden($instance) {
         // No instance or no visibility rules
         if (!is_array($instance) || empty($instance['cybawv_visibility']['rules'])) {
-            return $instance;
+            return false;
+        }
+
+        // Global bypass: show everything, but only to users who can manage widgets
+        $settings = get_option('cybawv_settings', []);
+        if (!empty($settings['global_bypass']) && current_user_can('edit_theme_options')) {
+            return false;
         }
 
         $visibility = $instance['cybawv_visibility'];
@@ -59,7 +141,7 @@ class Cybawv_Visibility_Frontend {
 
         // Keep widget visible when no valid rules remain after filtering.
         if (empty($rules)) {
-            return $instance;
+            return false;
         }
 
         // Evaluate all rules
@@ -68,17 +150,17 @@ class Cybawv_Visibility_Frontend {
             $results[] = $this->evaluate_rule($rule);
         }
 
-        // Determine if conditions are met
-        $conditions_met = $match_all ? !in_array(false, $results, true) : in_array(true, $results, true);
-
-        // Apply action
-        if ($action === 'show') {
-            // Show if conditions met, hide otherwise
-            return $conditions_met ? $instance : false;
+        // One result can settle the outcome: a failed rule for AND, a matching rule for OR.
+        if (in_array(!$match_all, $results, true)) {
+            $conditions_met = !$match_all;
+        } elseif (in_array(null, $results, true)) {
+            // The outcome depends on a rule that cannot be checked right now: hide the widget.
+            return true;
         } else {
-            // Hide if conditions met, show otherwise
-            return $conditions_met ? false : $instance;
+            $conditions_met = $match_all;
         }
+
+        return ($action === 'show') ? !$conditions_met : $conditions_met;
     }
 
     /**
@@ -104,11 +186,14 @@ class Cybawv_Visibility_Frontend {
 
     /**
      * Evaluate a single rule
+     *
+     * @return bool|null Null if the rule cannot be checked, for example because the
+     *                   plugin that registers the role or taxonomy is inactive.
      */
     private function evaluate_rule($rule) {
         $type = isset($rule['type']) ? $rule['type'] : '';
-        $value = isset($rule['value']) ? $rule['value'] : '';
-        $taxonomy = isset($rule['taxonomy']) ? sanitize_key((string) $rule['taxonomy']) : '';
+        $value = isset($rule['value']) && is_scalar($rule['value']) ? $rule['value'] : '';
+        $taxonomy = isset($rule['taxonomy']) && is_scalar($rule['taxonomy']) ? sanitize_key((string) $rule['taxonomy']) : '';
         $values = isset($rule['values']) && is_array($rule['values']) ? $rule['values'] : [];
         $include_children = !empty($rule['include_children']);
         $include_descendants = !empty($rule['include_descendants']);
@@ -163,11 +248,10 @@ class Cybawv_Visibility_Frontend {
      */
     private function evaluate_page_rule($page_id, $include_children, $include_descendants) {
         $page_id = absint($page_id);
-        if ($page_id <= 0 || !is_page()) {
+        $current_page_id = $this->get_current_page_id();
+        if ($page_id <= 0 || $current_page_id <= 0) {
             return false;
         }
-
-        $current_page_id = get_queried_object_id();
 
         // Exact match
         if ($current_page_id === $page_id) {
@@ -188,6 +272,24 @@ class Cybawv_Visibility_Frontend {
         }
 
         return false;
+    }
+
+    /**
+     * ID of the page being viewed, 0 if the request is not a page.
+     *
+     * Includes pages that WordPress treats as archives: the posts page and the
+     * WooCommerce shop page.
+     */
+    private function get_current_page_id() {
+        if (is_page() || (is_home() && !is_front_page())) {
+            return absint(get_queried_object_id());
+        }
+
+        if (function_exists('is_shop') && function_exists('wc_get_page_id') && is_shop()) {
+            return max(0, (int) wc_get_page_id('shop'));
+        }
+
+        return 0;
     }
 
     /**
@@ -290,8 +392,13 @@ class Cybawv_Visibility_Frontend {
      * Evaluate custom taxonomy rule with descendant support.
      */
     private function evaluate_taxonomy_rule($taxonomy, $term_id, $include_children, $include_descendants) {
-        if (!is_string($taxonomy) || $taxonomy === '' || !taxonomy_exists($taxonomy)) {
+        if (!is_string($taxonomy) || $taxonomy === '') {
             return false;
+        }
+
+        if (!taxonomy_exists($taxonomy)) {
+            // Its archives are gone, but a single post may still belong to the term.
+            return is_singular() ? null : false;
         }
 
         $term_id = absint($term_id);
@@ -373,18 +480,29 @@ class Cybawv_Visibility_Frontend {
         }
 
         $user_roles = array_map('sanitize_key', $user->roles);
+        // Assigned roles stay in "caps" even while no plugin registers them.
+        $assigned = array_map('sanitize_key', array_keys(array_filter((array) $user->caps)));
+        $known_roles = array_map('sanitize_key', array_keys(wp_roles()->roles));
+        $has_unregistered_role = false;
         foreach ($selected_roles as $selected_role) {
             if (!is_scalar($selected_role)) {
                 continue;
             }
 
             $selected_role = sanitize_key((string) $selected_role);
-            if ($selected_role !== '' && in_array($selected_role, $user_roles, true)) {
+            if ($selected_role === '') {
+                continue;
+            }
+            if (in_array($selected_role, $user_roles, true)) {
                 return true;
+            }
+            if (!in_array($selected_role, $known_roles, true) && in_array($selected_role, $assigned, true)) {
+                $has_unregistered_role = true;
             }
         }
 
-        return false;
+        // The user was given this role, but it is not active: neither grant nor deny it.
+        return $has_unregistered_role ? null : false;
     }
 
     /**

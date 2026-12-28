@@ -151,6 +151,31 @@
     min-height: 90px;
 }
 
+.cybawv-role-control {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cybawv-rule-hint {
+    color: #555;
+    font-size: 12px;
+    max-width: 280px;
+}
+
+/* Messages */
+.cybawv-visibility-message {
+    background: #fff;
+    border-inline-start: 4px solid #dba617;
+    font-size: 12px;
+    margin: 10px 0;
+    padding: 8px 10px;
+}
+
+.cybawv-visibility-message[hidden] {
+    display: none;
+}
+
 /* Rule Label */
 .cybawv-rule-label {
     color: #666;
@@ -165,7 +190,7 @@
     gap: 4px;
     width: 100%;
     margin-top: 5px;
-    padding-left: 25px;
+    padding-inline-start: 25px;
 }
 
 .cybawv-rule-options label {
@@ -201,6 +226,12 @@
 .cybawv-add-rule:hover {
     color: #005a87;
     text-decoration: underline;
+}
+
+.cybawv-add-rule:disabled {
+    color: #757575;
+    cursor: not-allowed;
+    text-decoration: none;
 }
 
 .cybawv-add-rule::before {
@@ -271,12 +302,13 @@
     .cybawv-rule-taxonomy,
     .cybawv-rule-value,
     .cybawv-rule-value-container,
+    .cybawv-role-control,
     .cybawv-taxonomy-control {
         width: 100%;
         max-width: none;
     }
 
     .cybawv-rule-options {
-        padding-left: 0;
+        padding-inline-start: 0;
     }
 }
