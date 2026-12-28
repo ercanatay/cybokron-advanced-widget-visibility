@@ -121,7 +121,9 @@ All screenshots use demo data.
 
 ### Settings
 
-![Plugin settings page with Global Bypass, Maximum Rules Per Widget and Uninstall options](docs/screenshots/settings.png)
+| Light | Dark |
+|---|---|
+| ![Plugin settings page with Global Bypass, Maximum Rules Per Widget, Uninstall options and Quick Links](docs/screenshots/settings.png) | ![Plugin settings page in the dark color scheme](docs/screenshots/settings-dark.png) |
 
 ### Widget visibility rules
 
